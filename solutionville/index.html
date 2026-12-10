@@ -222,9 +222,9 @@ textarea.code{width:100%;height:80px;font-family:monospace;font-size:12px;user-s
       <li>uses at least <b>3 different kinds</b> of power,</li>
       <li>and keeps the lights on through a whole <b>year of weather</b>.</li>
     </ul>
-    <p><b>Watch your neighbors.</b> Farmers, wildlife lovers, beachgoers and taxpayers are all watching. Make them angry for too long and you're fired.</p>
+    <p><b>Watch your neighbors.</b> Farmers, wildlife lovers, beachgoers and taxpayers are all watching. Their anger adds up. If the total hits 100%, you're fired.</p>
     <p>Pick a plant on the left, tap the map to place it, then tap <b>Build</b>. Each plant tells you what it <i>could</i> make and what it <i>actually</i> makes. Use the <b>filters</b> and <b>Inspect</b> to find out why.</p>
-  </div><div style="flex:0 0 210px;text-align:center" id="introMurphy"></div></div>
+  </div><div style="flex:0 0 260px;text-align:center" id="introMurphy"></div></div>
   <div class="btns"><button class="tbtn" id="startBtn" style="background:#f4d35e;font-size:14px">Start planning</button><button class="tbtn" id="loadBtn">Load a save code</button><button class="tbtn" id="introLb">Leaderboard</button></div>
 </div></div></div>
 
@@ -392,14 +392,14 @@ function groupSums(){
 }
 const serious=(sum,one)=>sum>=2.5||one>=1.5;
 function angerRates(){ const {s,single}=groupSums(),r={}; for(const g of GROUPS) r[g.k]=serious(s[g.k],single[g.k])?0.45*s[g.k]:0; return r; }
-function overall(){ return Math.max(S.anger.farm,S.anger.wild,S.anger.beach,S.anger.tax); }
+const ANGER_K=25, ANGER_CAP=70;
+/* total anger = all four groups added together; each group levels off at a set point (no endless climbing) */
+function overall(){ return S.anger.farm+S.anger.wild+S.anger.beach+S.anger.tax; }
 function tickAnger(dt){
-  const {s:sums,single}=groupSums();
+  const {s:sums}=groupSums();
   for(const g of GROUPS){
-    const k=g.k, sv=sums[k], a=S.anger[k];
-    if(sv<=0) S.anger[k]=clamp(a-0.25*dt,0,100);
-    else if(serious(sv,single[k])) S.anger[k]=clamp(a+0.45*sv*dt,0,100);   // serious: keeps climbing until you fix it
-    else { const target=Math.min(55,25*sv); S.anger[k]= a<target? Math.min(target,a+1.0*dt) : Math.max(target,a-0.25*dt); } // mild: levels off
+    const k=g.k, a=S.anger[k], target=Math.min(ANGER_CAP,ANGER_K*sums[k]);
+    S.anger[k]= a<target? Math.min(target,a+1.2*dt) : Math.max(target,a-0.35*dt);
   }
   const tg=meterTargets();
   for(const k in tg){ const cur=S.mt[k]; S.mt[k]= cur>tg[k]? Math.max(tg[k],cur-6*dt) : Math.min(tg[k],cur+0.4*dt); }
@@ -615,8 +615,8 @@ function drawPlants(g,t){
 }
 function drawProtesters(g,t){
   for(const p of S.plants){
-    for(const gr of GROUPS){ const sev=p.off.sev[gr.k], an=S.anger[gr.k]; if(sev<=0||an<30) continue;
-      const n=an>80?4:an>60?3:an>45?2:1; const col={farm:'#3a9d3f',wild:'#3a7fd0',beach:'#e8892a',tax:'#8a8f98'}[gr.k];
+    for(const gr of GROUPS){ const sev=p.off.sev[gr.k], an=S.anger[gr.k]; if(sev<=0||an<15) continue;
+      const n=an>45?4:an>35?3:an>25?2:1; const col={farm:'#3a9d3f',wild:'#3a7fd0',beach:'#e8892a',tax:'#8a8f98'}[gr.k];
       const bx=(p.c)*TILE, by=(p.r+(p.type==='hydro'?-0.2:p.tiles.length>1?Math.max(...p.tiles.map(q=>q[1]))-p.r+1:1))*TILE+4;
       for(let i=0;i<n;i++){ const px=bx+6+i*9+((gr.k.charCodeAt(0)*3)%7), py=by+((i%2)*3);
         drawPerson(g,px,py+8,col,t,i); const b=Math.sin(t*5+i)>0?-1:0; rect(g,px-2,py-12+b,8,6,'#fff'); rect(g,px-2,py-12+b,8,1,'#444'); rect(g,px,py-6+b,1,5,'#6b4a2b'); rect(g,px,py-10+b,4,1,col); }
@@ -646,7 +646,7 @@ function drawWorld(g,t,dt){
   // landfill gulls + traffic
   for(const gl of GULLS){ gl.x+=gl.v*dt; if(gl.x>CW+20) gl.x=-20; const wy=Math.sin(t*6+gl.k)*2; rect(g,gl.x,gl.y+wy,6,1,'#fff'); rect(g,gl.x-3,gl.y+wy+1,3,1,'#fff'); rect(g,gl.x+6,gl.y+wy+1,3,1,'#fff'); rect(g,gl.x+3,gl.y+1,2,2,'#ddd'); }
   for(const c of CARS){ const road=ROADS[c.road]; if(c.bounce){ const L=polyLen(road); const s=c.s; const u=(Math.sin(t*c.v/60+c.s)+1)/2*L; const q=polyAt(road,u); drawCar(g,q.x+(c.col==='#fff'?3:-3),q.y,0,1,c.col); } else { c.s+=c.v*dt; const q=polyAt(road,c.s); drawCar(g,q.x-q.dy*3,q.y+q.dx*3,q.dx,q.dy,c.col); } }
-  drawPlants(g,t); drawProtesters(g,t);
+  drawPlants(g,t); drawProtesters(g,t); drawSpeech(g,t);
   // steam
   for(let i=steam.length-1;i>=0;i--){ const s=steam[i]; s.y+=s.vy*dt; s.x+=Math.sin(s.y*.1)*.2; s.a-=.5*dt; s.r+=4*dt; if(s.a<=0){steam.splice(i,1);continue;} g.fillStyle='rgba(255,255,255,'+s.a.toFixed(2)+')'; g.beginPath(); g.arc(s.x,s.y,s.r,0,6.3); g.fill(); }
 }
@@ -710,6 +710,47 @@ function drawOverlayUI(g,t){
     g.font='bold 11px Verdana'; g.textAlign='left'; const lab=CAT[type].short+' '+fmtM(CAT[type].cost); const lx=Math.min(...xs)*TILE, ly=Math.min(...ys)*TILE-5; outlined(g,lab,Math.max(2,Math.min(lx,CW-110)),Math.max(12,ly)); }
   if(SELTILE){ g.strokeStyle='#fff'; g.lineWidth=2; g.strokeRect(SELTILE[0]*TILE+1,SELTILE[1]*TILE+1,TILE-2,TILE-2); g.strokeStyle='#000'; g.lineWidth=1; g.strokeRect(SELTILE[0]*TILE+3,SELTILE[1]*TILE+3,TILE-6,TILE-6); }
 }
+/* ---- townspeople speech bubbles ---- */
+const SPEECH={list:[],next:2.5};
+const TOWNIES=[]; for(let r=0;r<R;r++)for(let c=0;c<C;c++) if(tch(c,r)==='h'&&H(c,r,77)>.35) TOWNIES.push({x:(c+.5)*TILE,y:r*TILE+4});
+function talkerSpots(t){
+  const a=[];
+  WORKERS.forEach(w=>a.push({k:'farmer',x:w.x0+(Math.sin(t*.7+w.k)+1)/2*w.w+1,y:w.y-9}));
+  BEACHERS.forEach(b=>a.push({k:'beach',x:b.x,y:b.y-6}));
+  PLOVERS.forEach(p=>a.push({k:'plover',x:p.x+2,y:p.y-3}));
+  a.push({k:'river',x:((t*14)%(28*TILE))+6,y:20.5*TILE-4}); a.push({k:'river',x:((t*10+500)%(28*TILE))+6,y:21.2*TILE-4});
+  TOWNIES.forEach(h=>a.push({k:'town',x:h.x,y:h.y}));
+  return a;
+}
+function speechFor(kind){
+  const an=S.anger, pick=a=>a[Math.floor(Math.random()*a.length)]; const mayor=(typeof TUNE!=='undefined');
+  const dam=S.plants.find(p=>p.type==='hydro');
+  if(kind==='farmer'){ if(an.farm>=25) return pick(["Not on my field!","Hands off our farmland!","My crops were here first!"]); if(an.farm>=10) return pick(["Is that a turbine on my land?","Watch the soil, please."]);
+    const a=["Good soil this year.","Nice day for farming!","Tomatoes look great."]; if(mayor&&S.tax>7) a.push("Property tax is steep!"); return pick(a); }
+  if(kind==='beach'){ if(an.beach>=25) return pick(["That's NOT a beach view!","Keep the sand free!","No power plants on the beach!"]); if(mayor&&S.fee>=6) return pick(["$"+Math.round(S.fee)+" to sit on sand?!","Fees are too high!"]);
+    return pick(["Surf's up!","Love this beach.","Sunscreen, anyone?","Perfect beach day."]); }
+  if(kind==='plover'){ if(an.wild>=25) return pick(["Peep! That's my home!","Chirp! (Move it!)"]); return pick(["Chirp!","Peep peep!","Tweet."]); }
+  if(kind==='river'){ if(dam&&dam.off&&dam.off.ds&&dam.off.ds!=='ok'&&!dam.ladder) return pick(["Where do the fish go?","The salmon can't get up!"]); if(an.wild>=25) return pick(["Poor salmon!","Keep the river clean!"]); return pick(["Beautiful river!","Seen any salmon?","Nice paddling."]); }
+  const lines=[]; const tot=totals();
+  if(mayor){ if(S.requests.length) lines.push("Can I get solar on my roof?"); if(unhappyTiles().size>0) lines.push("That plant is too close!","I might move away."); if(S.exodus>0.05) lines.push("Half my street moved out."); if(S.last&&S.last.coal/Math.max(1,S.last.dem)>.5) lines.push("Smells like coal today."); if(S.tax>7) lines.push("Taxes are too high!"); if(S.fund<0) lines.push("Is the town broke?!"); }
+  else if(an.tax>=20) lines.push("This costs too much!");
+  if(tot.kwh>=NEED) lines.push("The power's steady now!");
+  if(!lines.length||Math.random()<.35) lines.push("Nice town!","Lovely day.","Hi, mayor!");
+  return pick(lines);
+}
+function drawSpeech(g,t){
+  if(g!==ctx) return; const now=t;
+  SPEECH.list=SPEECH.list.filter(s=>now-s.born<s.dur);
+  if(now>=SPEECH.next&&SPEECH.list.length<3){ const spots=talkerSpots(t); const kinds=['farmer','beach','town','town','river','plover']; const kind=kinds[Math.floor(Math.random()*kinds.length)]; const cand=spots.filter(s=>s.k===kind);
+    if(cand.length){ const gi=spots.indexOf(cand[Math.floor(Math.random()*cand.length)]); SPEECH.list.push({kind,gi,text:speechFor(kind),born:now,dur:4}); } SPEECH.next=now+1.6+Math.random()*2.4; }
+  const spots=talkerSpots(t); g.font='bold 11px Verdana,Arial'; g.textAlign='left';
+  for(const s of SPEECH.list){ const sp=spots[s.gi]; if(!sp) continue; const age=now-s.born; const al=Math.max(0,Math.min(1,age/.25,(s.dur-age)/.4)); g.globalAlpha=al;
+    const w=Math.ceil(g.measureText(s.text).width)+12, h=18; const x=Math.max(3,Math.min(CW-w-3,sp.x-w/2)), y=Math.max(3,sp.y-h-6);
+    g.fillStyle='#1b2430'; g.fillRect(x-1,y-1,w+2,h+2); g.fillStyle='#fffdf2'; g.fillRect(x,y,w,h);
+    g.fillStyle='#1b2430'; g.beginPath(); g.moveTo(sp.x-4,y+h+1); g.lineTo(sp.x+2,y+h+1); g.lineTo(sp.x-1,y+h+7); g.fill(); g.fillStyle='#fffdf2'; g.beginPath(); g.moveTo(sp.x-3,y+h); g.lineTo(sp.x+1,y+h); g.lineTo(sp.x-1,y+h+5); g.fill();
+    g.fillStyle='#1b2430'; g.fillText(s.text,x+6,y+13); g.globalAlpha=1; }
+}
+
 let lastT=performance.now(), acc=0;
 function frame(now){
   const dt=Math.min(.1,(now-lastT)/1000); lastT=now; acc+=dt;
@@ -763,7 +804,7 @@ function drawFace(cv,k,an){
   const g=cv.getContext('2d'); g.imageSmoothingEnabled=false; g.clearRect(0,0,34,34); const R_=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
   const bg={farm:'#cfe8b0',wild:'#bfe0f5',beach:'#ffe6b0',tax:'#d9dce2'}[k]; R_(0,0,34,34,bg); R_(9,8,16,18,'#f1c9a0'); R_(9,26,16,6,{farm:'#3a9d3f',wild:'#3a7fd0',beach:'#e8892a',tax:'#6b7078'}[k]);
   if(k==='farm'){ R_(4,6,26,3,'#e8d06a'); R_(9,2,16,6,'#e8d06a'); } else if(k==='wild'){ R_(9,5,16,5,'#3d5f2b'); } else if(k==='beach'){ R_(8,4,18,6,'#d23f3a'); R_(8,4,18,1,'#fff'); } else { R_(9,5,16,4,'#555'); }
-  const tier=an<20?0:an<45?1:an<70?2:3;
+  const tier=an<10?0:an<28?1:an<45?2:3;
   if(k==='beach'){ R_(10,14,6,3,'#222'); R_(18,14,6,3,'#222'); R_(16,15,2,1,'#222'); } else { R_(12,15,3,3,'#222'); R_(19,15,3,3,'#222'); }
   if(tier>=2){ R_(10,12,6,1,'#7a2a1a'); R_(18,12,6,1,'#7a2a1a'); if(tier===3){ R_(11,11,3,1,'#7a2a1a'); R_(20,11,3,1,'#7a2a1a'); } }
   if(tier===0){ R_(13,22,8,1,'#7a2a1a'); R_(12,21,1,1,'#7a2a1a'); R_(21,21,1,1,'#7a2a1a'); } else if(tier===1){ R_(13,22,8,1,'#7a2a1a'); } else { R_(13,21,8,1,'#7a2a1a'); R_(12,22,1,1,'#7a2a1a'); R_(21,22,1,1,'#7a2a1a'); if(tier===3) R_(14,22,6,1,'#7a2a1a'); }
@@ -796,7 +837,7 @@ const SAY={
  beach:['Sun\u2019s out. Towels out.','Is that thing going near the beach?','Our beach is for people, not power plants!','This is OUR beach! Move it!'],
  tax:['The budget looks fine.','Hmm, are we spending wisely?','Where is all my money going?','This is outrageous!']
 };
-function tierOf(a){ return a<20?0:a<45?1:a<70?2:3; }
+function tierOf(a){ return a<10?0:a<28?1:a<45?2:3; }
 function causeText(k){ let best=null,bs=0; for(const p of S.plants){ const s=p.off.sev[k]; if(s>bs){bs=s;best=p;} } if(!best) return ''; const w=best.off.why.find(x=>x.startsWith(k+':')); return w?w.slice(k.length+1):''; }
 function renderPlants(){
   const p=$('p-plants'); p.innerHTML=''; const t=totals();
@@ -820,7 +861,7 @@ function renderTown(){
   const p=$('p-town'); if(!p._built){ p.innerHTML=''; for(const g of GROUPS){ const d=document.createElement('div'); d.className='mood'; d.id='mood-'+g.k; d.innerHTML='<canvas width="34" height="34"></canvas><div><div class="nm"><span>'+g.name+'</span><span class="pc"></span></div><div class="mbar"><i></i></div><div class="say"></div></div>'; p.appendChild(d); }
     const ex=document.createElement('div'); ex.id='extras'; p.appendChild(ex); p._built=true; }
   for(const g of GROUPS){ const a=S.anger[g.k], d=$('mood-'+g.k); drawFace(d.querySelector('canvas'),g.k,a); d.querySelector('.pc').textContent=Math.round(a)+'%'; const bar=d.querySelector('.mbar i'); bar.style.width=a+'%'; bar.style.background=a<45?'#2e9d4f':a<70?'#e0a21b':'#d23f3a';
-    let say=SAY[g.k][tierOf(a)]; const why=causeText(g.k); if(a>=20&&why) say+=' ('+why+')'; d.querySelector('.say').textContent='\u201C'+say+'\u201D'; }
+    let say=SAY[g.k][tierOf(a)]; const why=causeText(g.k); if(a>=10&&why) say+=' ('+why+')'; d.querySelector('.say').textContent='\u201C'+say+'\u201D'; }
   const t=totals(), m=S.mt;
   const bar=(lab,v,good)=>'<div class="stat"><span>'+lab+'</span><b>'+Math.round(v)+'%</b></div><div class="mbar" style="margin:2px 0 6px"><i style="width:'+v+'%;background:'+(v>70?'#2e9d4f':v>40?'#e0a21b':'#d23f3a')+'"></i></div>';
   $('extras').innerHTML='<div style="height:6px"></div>'+bar('Snowy plover count',m.plover)+bar('Salmon run health',m.salmon)+bar('Beach tourism',m.tourism)+bar('Food supply',m.food)+
@@ -833,7 +874,7 @@ function updateMeters(){
   $('sBudget').textContent=t.spent>BUDGET?'Over budget by '+fmtM(t.spent-BUDGET)+'. Taxpayers are watching.':fmtM(BUDGET-t.spent)+' left to spend';
   $('vEnergy').textContent=fmtK(t.kwh)+' / 100.5M kWh'; const be=$('bEnergy'); be.style.width=clamp(t.kwh/(need*1.4)*100,0,100)+'%'; be.style.background=t.kwh>=need?'#2e9d4f':'#2f78c4'; $('tEnergy').style.left=(need/(need*1.4)*100)+'%';
   $('sEnergy').textContent=t.kwh>=need?'Target met. Now check the sources: '+t.nTypes+' of 4 kinds used':'Still need '+fmtK(need-t.kwh)+' kWh';
-  const a=overall(); $('vAnger').textContent=Math.round(a)+'%'; const ba=$('bAnger'); ba.style.width=a+'%'; ba.style.background=a<45?'#2e9d4f':a<70?'#e0a21b':'#d23f3a';
+  const a=overall(); $('vAnger').textContent=Math.round(Math.min(100,a))+'%'; const ba=$('bAnger'); ba.style.width=Math.min(100,a)+'%'; ba.style.background=a<45?'#2e9d4f':a<70?'#e0a21b':'#d23f3a';
   const worst=GROUPS.slice().sort((x,y)=>S.anger[y.k]-S.anger[x.k])[0]; $('sAnger').textContent=a<10?'The town is calm.':worst.name+' are the most upset.';
   $('mEnergy').className='meter bevel '+(t.kwh>=need?'good':'bad');
   $('mBudget').className='meter bevel '+(t.spent>BUDGET?'bad':t.spent>BUDGET*.85?'warn':'');
@@ -842,8 +883,9 @@ function updateMeters(){
   $('hintBtn').textContent='Ask Murphy ('+S.hints+')'; $('hintBtn').disabled=S.hints<=0;
 }
 function refreshAll(){ renderPlants(); updateMeters(); renderTown(); }
-function checkWarnings(){
-  for(const g of GROUPS){ const a=S.anger[g.k]; for(const [thr,key] of [[50,'a'],[75,'b']]){ const w=g.k+key; if(a>=thr && !S.warned[w]){ S.warned[w]=1; const why=causeText(g.k);
+function totalWarn(){ const tot=overall(); if(tot>=70&&!S.warned.tot){ S.warned.tot=1; toast('Total anger is high. Another mistake could get you fired.',3600); gaz('Town Hall is losing patience','Residents are lining up with complaints.','bad'); } if(tot<55) S.warned.tot=0; }
+function checkWarnings(){ totalWarn();
+  for(const g of GROUPS){ const a=S.anger[g.k]; for(const [thr,key] of [[28,'a'],[45,'b']]){ const w=g.k+key; if(a>=thr && !S.warned[w]){ S.warned[w]=1; const why=causeText(g.k);
      const heads={farm:['Farmers rally at Town Hall','FARMERS FURIOUS: "Hands off our land!"'],wild:['Wildlife club files complaint','BIRD AND FISH LOVERS DEMAND ACTION'],beach:['Beachgoers sign petition','"SAVE OUR BEACH" TRENDING IN SOLUTIONVILLE'],tax:['Taxpayers question the plan','"WHERE DID THE MONEY GO?" ASKS RESIDENT']}[g.k]; gaz(heads[key==='a'?0:1],why?why.charAt(0).toUpperCase()+why.slice(1)+'.':'',  'bad'); if(key==='b') toast('Heads up: '+g.name+' are getting really angry.',3200); }
     if(a<thr-12) S.warned[g.k+key]=0; } }
   const t=totals(); if(t.kwh>=NEED && !S.warned.met){ S.warned.met=1; gaz('Solutionville is producing enough power!','The coal plant can finally rest.','good'); toast('Power target met!'); } if(t.kwh<NEED) S.warned.met=0;
@@ -939,7 +981,7 @@ function runYear(events,official){
     setTimeout(step,official?1000:900); };
   const finish=()=>{
     FX={cloud:0,rain:0,heat:0,flood:0,drought:0,storm:0,flash:0};
-    const ev=evaluate(yr); if(official){ S.yearDone=true; S.lastYear=yr; S.anger.tax=clamp(S.anger.tax+Math.min(45,3*yr.brown+8*yr.black),0,99); { const gs=groupSums(); for(const g of GROUPS){ const v=serious(gs.s[g.k],gs.single[g.k])?S.anger[g.k]:Math.min(55,25*gs.s[g.k]); S.peak=Math.max(S.peak,v); } S.peak=Math.max(S.peak,overall()); } }
+    const ev=evaluate(yr); if(official){ S.yearDone=true; S.lastYear=yr; S.anger.tax=clamp(S.anger.tax+Math.min(30,3*yr.brown+8*yr.black),0,99); { const gs=groupSums(); let tot=0; for(const g of GROUPS) tot+=Math.min(ANGER_CAP,ANGER_K*gs.s[g.k]); S.peak=Math.min(100,Math.max(S.peak,tot,overall())); } }
     const res=b.querySelector('#yRes'); res.innerHTML='';
     if(!official){ res.innerHTML='<p><b>'+yr.black+'</b> blackout month'+(yr.black===1?'':'s')+', <b>'+yr.brown+'</b> brownout month'+(yr.brown===1?'':'s')+'. This was practice, so it doesn\u2019t count for the leaderboard or anger.</p>'; const bt=document.createElement('div'); bt.className='btns'; bt.appendChild(btn('Back to planning',closeGen)); res.appendChild(bt); return; }
     if(S.fired){ closeGen(); S.firedShown=true; showFired(); refreshAll(); return; }
@@ -976,7 +1018,7 @@ function showWin(){
   else { lb.innerHTML='<h2 style="margin-top:12px">Put your plan on the leaderboard</h2><p>Type your 3 initials, then save.</p><input class="ini" id="iniIn" maxlength="3" inputmode="text" autocapitalize="characters" autocomplete="off" placeholder="ABC"> <button class="tbtn" id="iniSave" style="min-height:48px">Save score</button><div id="iniMsg" style="margin-top:6px"></div>';
     const inp=lb.querySelector('#iniIn'); inp.addEventListener('input',()=>{ inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3); });
     lb.querySelector('#iniSave').addEventListener('click',async()=>{ const v=inp.value; const msg=lb.querySelector('#iniMsg'); if(v.length!==3){ msg.textContent='Use exactly 3 letters.'; return; } if(BLOCK.has(v)){ msg.textContent='Pick different initials.'; return; }
-      msg.textContent='Saving\u2026'; const entry={i:v,s:+ev.ratio.toFixed(4),k:Math.round(t.kwh),d:Math.round(t.spent),a:+S.peak.toFixed(1),t:Date.now()}; const ok=await submitScore(entry); if(!ok){ msg.textContent='The leaderboard isn\u2019t reachable right now. Your plan is fine; try again in a minute.'; return; } lb.querySelector('#iniSave').disabled=true; msg.textContent='Saved!'; showBoard(entry); }); }
+      msg.textContent='Saving\u2026'; const entry={i:v,s:+ev.ratio.toFixed(4),k:Math.round(t.kwh),d:Math.round(t.spent),a:+Math.min(100,S.peak).toFixed(1),t:Date.now()}; const ok=await submitScore(entry); if(!ok){ msg.textContent='The leaderboard isn\u2019t reachable right now. Your plan is fine; try again in a minute.'; return; } lb.querySelector('#iniSave').disabled=true; msg.textContent='Saved!'; showBoard(entry); }); }
   const bt=document.createElement('div'); bt.className='btns'; bt.appendChild(btn('Plan card / Print',()=>{ closeGen(); openPlan(); })); bt.appendChild(btn('Keep tweaking',closeGen)); bt.appendChild(btn('Start a new town',()=>{ closeGen(); newGame(); })); b.appendChild(bt);
 }
 function showFired(){
@@ -986,7 +1028,7 @@ function showFired(){
   const b=openGen('Town Hall: you\u2019re fired',''); $('m-gen').classList.add('fired');
   b.innerHTML='<div class="row"><div style="flex:0 0 190px" id="fm"></div><div style="flex:1 1 280px"><h2>You\u2019ve been fired as Solutionville\u2019s planner.</h2><p><b>'+worst.name+'</b> were furious'+(why?': '+why+'.':'.')+'</p><p style="font-style:italic">\u201C'+SAY[worst.k][3]+'\u201D</p><p>Look at the Town tab next time to see who is getting upset, and try a different spot.</p></div></div>';
   b.querySelector('#fm').appendChild(mPhoto('sad','mph sm'));
-  const bt=document.createElement('div'); bt.className='btns'; bt.appendChild(btn('Start over',()=>{ closeGen(); newGame(); })); bt.appendChild(btn('Practice mode: keep my plan, calm everyone down (no leaderboard)',()=>{ S.fired=false; S.firedShown=false; S.noBoard=true; for(const g of GROUPS) S.anger[g.k]=Math.min(S.anger[g.k],40); closeGen(); refreshAll(); toast('Practice mode: leaderboard is off for this town.'); })); b.appendChild(bt);
+  const bt=document.createElement('div'); bt.className='btns'; bt.appendChild(btn('Start over',()=>{ closeGen(); newGame(); })); bt.appendChild(btn('Practice mode: keep my plan, calm everyone down (no leaderboard)',()=>{ S.fired=false; S.firedShown=false; S.noBoard=true; for(const g of GROUPS) S.anger[g.k]=Math.min(S.anger[g.k],15); closeGen(); refreshAll(); toast('Practice mode: leaderboard is off for this town.'); })); b.appendChild(bt);
   const m=$('m-gen'); m._close=()=>m.classList.remove('fired');
 }
 function newGame(){ const keepHints=3; S=freshState(); S.hints=keepHints; GHOST=null; ghostPending=false; SELTILE=null; setTool(null); $('confirmbar').style.display='none'; refreshAll(); renderGaz(); $('pauseBtn').textContent='Pause'; $('pauseBtn').classList.remove('on'); gaz('Solutionville hires a new planner','Murphy has questions.','odd'); }
@@ -1075,7 +1117,7 @@ const TUT=[
  {sel:['#mapwrap'],title:'The map',html:'A <b>green</b> square means you can build there. <b>Red</b> means no. Farmers, beachgoers and the plover birds all care where you build.'},
  {sel:['#side'],title:'Could make vs. Making',html:'Each plant shows what it <b>could</b> make and what it <b>really</b> makes. If those numbers don\u2019t match, something about that spot matters. Your job is to find out what.'},
  {sel:['#layers'],title:'See the ground',html:'The blue <b>map layer</b> buttons in the lower right are <b>off</b> until you tap them. Tap one to see sun, wind or geothermal, and tap it again to turn it off. The <b>Inspect</b> tool on the left reads one spot.'},
- {sel:['#tabs'],title:'Who is watching?',html:'The <b>Town</b> tab shows how Farmers, Wildlife lovers, Beachgoers and Taxpayers feel. Small complaints settle down. Big ones keep getting worse until you fix them.'},
+ {sel:['#tabs'],title:'Who is watching?',html:'The <b>Town</b> tab shows how Farmers, Wildlife lovers, Beachgoers and Taxpayers feel. Each group\u2019s anger levels off, but they all <b>add up</b>. If the total hits 100%, you\u2019re fired.'},
  {sel:['#bottom'],title:'Test your plan',html:'<b>Run the Year</b> tests your plan against cloudy weeks, heat waves, calm spells and droughts. <b>Save code</b> lets you continue next class. <b>Ask Murphy</b> gives 3 hints.'}
 ];
 function unionRect(sels){ let r=null; for(const s of sels){ const e=document.querySelector(s); if(!e) continue; const b=e.getBoundingClientRect(); if(!b.width) continue; r=r?{l:Math.min(r.l,b.left),t:Math.min(r.t,b.top),r:Math.max(r.r,b.right),b:Math.max(r.b,b.bottom)}:{l:b.left,t:b.top,r:b.right,b:b.bottom}; } return r; }
@@ -1111,10 +1153,34 @@ function openTutorial(forced){ tutOpen=true; tutForced=!!forced; tutStep=0; tutJ
 function closeTutorial(){ tutOpen=false; $('tut').style.display='none'; tutMark(); setHint('Pick a plant on the left, then tap the map.'); }
 window.addEventListener('resize',()=>{ if(tutOpen) renderTut(); });
 
+
+/* ---- welcome sign (replaces the photo on the start screen) ---- */
+function drawWelcomeSign(host){
+  const c=document.createElement('canvas'); c.width=260; c.height=230; c.style.cssText='width:100%;max-width:260px;image-rendering:pixelated;border:3px solid #fff;box-shadow:0 0 0 1px #333;background:#9fd0f0'; c.setAttribute('role','img'); c.setAttribute('aria-label','Welcome to Solutionville sign'); host.innerHTML=''; host.appendChild(c);
+  const paint=()=>{
+    const g=c.getContext('2d'); g.imageSmoothingEnabled=false; const R_=(x,y,w,h,col)=>{ g.fillStyle=col; g.fillRect(x,y,w,h); };
+    R_(0,0,260,230,'#9fd0f0'); R_(0,0,260,56,'#8cc4ec'); R_(0,56,260,36,'#b4dcf4');
+    g.fillStyle='#ffe066'; g.beginPath(); g.arc(218,34,15,0,6.3); g.fill(); g.strokeStyle='#ffc933'; g.lineWidth=2; for(let i=0;i<8;i++){ const a=i*Math.PI/4; g.beginPath(); g.moveTo(218+Math.cos(a)*19,34+Math.sin(a)*19); g.lineTo(218+Math.cos(a)*25,34+Math.sin(a)*25); g.stroke(); }
+    g.fillStyle='#fff'; for(const [x,y,w] of [[20,30,40],[90,18,30],[150,44,34]]){ g.fillRect(x,y,w,8); g.fillRect(x+6,y-6,w-14,8); }
+    g.fillStyle='#86b95b'; g.beginPath(); g.moveTo(0,152); g.quadraticCurveTo(70,112,140,146); g.quadraticCurveTo(200,124,260,142); g.lineTo(260,230); g.lineTo(0,230); g.fill();
+    g.fillStyle='#74a84c'; g.beginPath(); g.moveTo(0,172); g.quadraticCurveTo(90,150,170,170); g.quadraticCurveTo(220,160,260,168); g.lineTo(260,230); g.lineTo(0,230); g.fill();
+    for(const [x,y,s] of [[22,122,1],[48,130,.8],[238,126,.9]]){ R_(x,y,2,Math.round(24*s),'#f4f6f8'); g.save(); g.translate(x+1,y); g.rotate(x*.3); g.fillStyle='#fff'; for(let i=0;i<3;i++){ g.rotate(2.0944); g.fillRect(-1,-Math.round(13*s),2,Math.round(13*s)); } g.restore(); }
+    R_(0,184,260,5,'#6ea44a'); R_(0,189,260,41,'#5d6168'); R_(0,189,260,2,'#8b9098'); for(let x=6;x<260;x+=34) R_(x,208,20,3,'#f2d96b');
+    R_(54,134,10,56,'#8a5a2b'); R_(54,134,3,56,'#a8723a'); R_(196,134,10,56,'#8a5a2b'); R_(196,134,3,56,'#a8723a'); R_(48,186,22,4,'rgba(0,0,0,.25)'); R_(190,186,22,4,'rgba(0,0,0,.25)');
+    R_(20,38,220,100,'#16482c'); R_(24,42,212,92,'#2e7d4f'); g.strokeStyle='#fff'; g.lineWidth=3; g.strokeRect(31.5,49.5,197,77);
+    g.textAlign='center'; g.fillStyle='#fff'; const fam='Silkscreen,"Courier New",monospace';
+    g.font='bold 13px '+fam; g.fillText('WELCOME TO',130,72);
+    let fs=24; g.font='bold '+fs+'px '+fam; while(g.measureText('SOLUTIONVILLE').width>186&&fs>10){ fs--; g.font='bold '+fs+'px '+fam; }
+    g.fillText('SOLUTIONVILLE',130,72+8+fs); let f2=10; const sub='POP. 30,000  \u2022  CLEAN ENERGY'; g.font='bold '+f2+'px '+fam; while(g.measureText(sub).width>176&&f2>6){ f2--; g.font='bold '+f2+'px '+fam; } g.fillStyle='#ffe066'; g.fillText(sub,130,120);
+    R_(20,38,220,3,'#3f9a65'); R_(20,135,220,3,'#0f3320');
+  };
+  paint(); try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(paint); }catch(e){}
+}
+
 /* ---- boot ---- */
 function init(){
   buildTerrain(); bindIcons(); S=freshState(); refreshAll(); renderGaz();
-  const im=$('introMurphy'); im.appendChild(mPhoto('hopeful','mph'));
+  drawWelcomeSign($('introMurphy'));
   setInterval(()=>tick(0.25),250); requestAnimationFrame(frame); setHint('');
   window.__sv={openTutorial,closeTutorial,tutDone,get S(){return S;},CAT,D,validate,addPlant,computeYear,evaluate,totals,OFFICIAL,WILDCARDS,makeCode,loadCode,offenses,tickAnger,angerRates,siteFactor,setGhost,placeGhost,newGame,runYear,refreshAll,undoLast,removePlant,setTool,setFilter,prod};
 }
