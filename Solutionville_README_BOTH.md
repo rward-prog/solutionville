@@ -27,6 +27,16 @@ No hub entry has been added for either.
 - Database URL assumed: https://psquare-5025d-default-rtdb.firebaseio.com (check it against another game; change FB_URL near the top of the UI section of index.html if different).
 - Reset a board: Firebase console > Realtime Database > delete leaderboards/SOLUTIONVILLE or leaderboards/SOLUTIONVILLE_MAYOR.
 
+
+## New in this version
+- **The Gazette is a real newspaper (both games).** The Paper tab has a masthead, a lead story with a black-and-white Murphy photo, and a Bulletins column.
+- **Yearly edition (Mayor mode).** Every January the game pauses and a full front page pops up: lead story on how the year went, an editorial, what each group is saying, weather looking back and ahead, by-the-numbers, and one funny story ("Local color"). About 35 stories, some triggered by what you built; Mr. Divan stars in several. Past editions live in the Paper tab archive. The stories are in the STORIES list near the top of the newspaper code in mayor/index.html if you want to edit any.
+- **Advisors (Mayor mode, Staff tab).** Hire up to 3, paid monthly: Economist ($20k, 12-month fund forecast and warnings), Siting engineer ($25k, shows the expected output number before you build), Community liaison ($35k, about 20% less anger and half-price neighbor fund, shows homes that would be upset), Wildlife scientist ($20k, warnings plus 25% less wildlife anger), Construction manager ($40k, plants finish 25% sooner and cost 10% less, roads 20% less).
+- **Energy chain on every plant card (both games):** for example geothermal: thermal to kinetic (steam turbine) to electrical.
+- **Exit ticket (both games):** the Exit ticket button makes a printable one-page ticket with questions that use the student's own town. Add ?teacher=1 to see an answer key under it.
+- **Solar is a bit harder (Mayor mode):** a block of homes is now 2x the Academy roof (about 60,000 kWh a year) and a downtown roof is 10x (about 300,000). Classic still uses the Academy numbers.
+- **Balance (1,000 simulated games per setting):** about 69% of simulated attentive mayors win, usually in about 10 to 11 game years. Advisors help a little (careless-tax mayors win 81% with the construction manager vs 62% without) but are not required. Simulated players are not students, so treat these as a guide.
+
 ## Townspeople
 Farmers, beachgoers, kayakers, plovers and neighbors pop up speech bubbles. What they say reflects the game: anger, taxes and fees (Mayor mode), a dam blocking salmon, solar requests, coal smoke, upset neighbors.
 

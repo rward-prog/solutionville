@@ -140,7 +140,49 @@ textarea.code{width:100%;height:80px;font-family:monospace;font-size:12px;user-s
 .warn{color:var(--bad);font-weight:bold}
 #planOut img{width:100%;border:2px solid #222;background:#fff}
 #printzone{display:none}
+.np{background:#f7f0dc;border:2px solid #3b3326;padding:8px 10px 10px;font-family:Georgia,'Times New Roman',serif;color:#1d1a14;box-shadow:inset 0 0 0 3px #f7f0dc,inset 0 0 0 4px #8a7f66}
+.np .mast{font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:22px;line-height:1.05;text-align:center;letter-spacing:.5px;border-bottom:3px double #1d1a14;padding-bottom:4px}
+.np .dateline{display:flex;justify-content:space-between;gap:4px;font-size:9px;border-bottom:1px solid #1d1a14;padding:2px 0 3px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+.np-h{font-size:21px;line-height:1.08;font-weight:bold;margin:4px 0 6px}
+.np-sub{font-style:italic;font-size:13px;margin-bottom:4px}
+.np-body{font-size:13px;line-height:1.35;text-align:justify;margin-top:4px}
+.np-photo{margin:2px 0 2px}
+.np-photo img,.np-photo canvas{width:100%;max-height:150px;object-fit:cover;display:block;border:1px solid #1d1a14;filter:grayscale(1) contrast(1.08);image-rendering:auto}
+.np-photo canvas.fb{image-rendering:pixelated;object-fit:contain;background:#ddd}
+.np-photo .cap{font-size:10px;font-style:italic;color:#4a4130;margin-top:2px}
+.np-sec{font-family:Georgia,serif;font-size:10px;font-weight:bold;letter-spacing:1.5px;border-top:2px solid #1d1a14;border-bottom:1px solid #1d1a14;padding:2px 0;margin:10px 0 4px;text-align:center}
+.np-item{font-size:12px;line-height:1.3;padding:4px 0;border-bottom:1px dotted #8a7f66}
+.np-item span{color:#3a3326}
+.edition{background:#f7f0dc;color:#1d1a14;font-family:Georgia,'Times New Roman',serif;padding:12px 16px 14px;border:2px solid #3b3326;box-shadow:inset 0 0 0 4px #f7f0dc,inset 0 0 0 5px #8a7f66}
+.edition .mast{font-weight:bold;font-size:clamp(26px,5vw,44px);text-align:center;letter-spacing:1px;line-height:1;border-bottom:4px double #1d1a14;padding-bottom:6px}
+.edition .dateline{display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid #1d1a14;padding:3px 0;margin-bottom:8px;text-transform:uppercase;letter-spacing:.6px}
+.edition .hl{font-size:clamp(24px,4.4vw,38px);font-weight:bold;line-height:1.05;margin:6px 0 2px}
+.edition .sub{font-style:italic;font-size:15px;margin-bottom:8px}
+.edition .cols{column-count:2;column-gap:20px;column-rule:1px solid #1d1a14;font-size:14px;line-height:1.4;text-align:justify;hyphens:auto}
+.edition .cols p{margin:0 0 8px}
+.edition .dropcap::first-letter{float:left;font-size:44px;line-height:36px;padding:2px 5px 0 0;font-weight:bold}
+.edition .box{border:2px solid #1d1a14;padding:6px 9px;margin:0 0 10px;break-inside:avoid;background:rgba(255,255,255,.35)}
+.edition .box h4,.edition .h4{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;margin:0 0 4px;border-bottom:1px solid #1d1a14;padding-bottom:2px}
+.edition .box ul{margin:0;padding-left:16px;font-size:13px}
+.edition .quote{font-style:italic;font-size:13px;margin:0 0 4px}
+.edition .photo{break-inside:avoid;margin-bottom:8px}
+.edition .photo img,.edition .photo canvas{width:100%;max-height:200px;object-fit:cover;border:1px solid #1d1a14;filter:grayscale(1) contrast(1.08);display:block}
+.edition .photo canvas.fb{object-fit:contain;image-rendering:pixelated;background:#ddd}
+.edition .photo .cap{font-size:11px;font-style:italic}
+.edition .funny{border:3px double #1d1a14;padding:8px 12px;margin-top:10px;background:rgba(255,255,255,.4)}
+.edition .funny h4{margin:0 0 2px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.edition .funny .fh{font-size:20px;font-weight:bold;line-height:1.1;margin:2px 0 4px}
+@media (max-width:700px){.edition .cols{column-count:1}}
+.ticket{background:#fff;border:2px solid #222;padding:14px;font-family:Arial,Helvetica,sans-serif;color:#111;font-size:14px}
+.ticket h3{margin:0 0 4px;font-size:19px}.ticket .th{font-size:13px;margin-bottom:4px}.ticket .tm{font-size:12px;background:#eef2f7;padding:4px 6px;margin-bottom:8px}
+.ticket ol{padding-left:20px;margin:0}.ticket li{margin-bottom:10px;line-height:1.3}.ticket .wl{border-bottom:1px solid #777;height:22px}.ticket .tk{margin-top:10px;border-top:2px dashed #777;padding-top:6px;font-size:12px}
+.staff{display:flex;gap:8px;align-items:center;padding:6px;margin-bottom:6px;background:#fff;border:1px solid #888;font-size:12px}
+.staff canvas{width:44px;height:44px;image-rendering:pixelated;flex:none;border:1px solid #666;background:#fff}
+.staff .si{flex:1;min-width:0}.staff .sn{font-weight:bold}.staff .sb{color:#334;line-height:1.2;margin-top:2px}.staff.hired{background:#e9f6ec;border-color:#2e9d4f}
+.chain{font-size:11px;color:#445;margin-top:2px}.chain i{color:#1f4e8c}
 @media print{
+  #printzone .ticket{width:100%;border:none;padding:0}
+
   body>*:not(#printzone){display:none!important}
   #printzone{display:block!important}
   #printzone img{width:100%}
@@ -196,11 +238,12 @@ textarea.code{width:100%;height:80px;font-family:monospace;font-size:12px;user-s
 
   <div id="side" class="bevel">
     <div class="titlebar">Planner's Report</div>
-    <div id="tabs"><button class="tbtn on" data-tab="plants">Plants</button><button class="tbtn" data-tab="money">Money</button><button class="tbtn" data-tab="town">Town</button><button class="tbtn" data-tab="gaz">Gazette</button></div>
+    <div id="tabs"><button class="tbtn on" data-tab="plants">Plants</button><button class="tbtn" data-tab="money">Money</button><button class="tbtn" data-tab="town">Town</button><button class="tbtn" data-tab="staff">Staff</button><button class="tbtn" data-tab="gaz">Paper</button></div>
     <div id="panes" class="inset">
       <div class="pane on" id="p-plants"></div>
       <div class="pane" id="p-money"></div>
       <div class="pane" id="p-town"></div>
+      <div class="pane" id="p-staff"></div>
       <div class="pane" id="p-gaz"></div>
     </div>
   </div>
@@ -209,6 +252,7 @@ textarea.code{width:100%;height:80px;font-family:monospace;font-size:12px;user-s
     <button class="tbtn" id="hintBtn">Ask Murphy (3)</button>
     <button class="tbtn" id="saveBtn">Save code</button>
     <button class="tbtn" id="planBtn">Plan card / Print</button>
+    <button class="tbtn" id="ticketBtn">Exit ticket</button>
     <button class="tbtn" id="lbBtn">Leaderboard</button>
     <button class="tbtn" id="teachBtn" style="display:none">Teacher view</button>
     <span class="spacer"></span>
@@ -225,6 +269,7 @@ textarea.code{width:100%;height:80px;font-family:monospace;font-size:12px;user-s
       <li>Set <b>property tax</b> and <b>beach fees</b> to bring in money. Too high and people get angry.</li>
       <li>Build <b>geothermal, wind and a dam</b>. They take months to build and each needs a <b>road</b>.</li>
       <li>Families ask for <b>rooftop solar</b>. You choose which to approve and how big a rebate to offer.</li>
+      <li>Hire up to 3 <b>advisors</b> for a monthly salary, and read the <b>Gazette</b> every January.</li>
       <li>Big plants upset the <b>neighbors</b> nearby, and farms, the beach and the plover birds all have fans.</li>
     </ul>
     <p>Each group’s anger levels off, but <b>they add up</b>. If total anger hits 100%, you’re fired.</p>
@@ -245,7 +290,7 @@ const TILE=32, C=D.C, R=D.R, CW=C*TILE, CH=R*TILE;
 const NEED=100.5e6, START_FUND=12e6, LADDER=0.5e6, EASE=0.5e6, REFUND=0.5, COAL_KG=0.95, CAR_T=4.6;
 const ROAD_COST=0.25e6, ROAD_MONTHS=2, COAL_COST=0.02, MONTH_SECS=5, YEARS=20, GOAL_SHARE=0.05;
 const TAX_PER_PCT=0.06e6, BEACH_VISITORS=12000;
-const TUNE={solarHouse:3,solarDown:15,startFund:START_FUND,taxPerPct:0.08e6,taxOnset:5};
+const TUNE={solarHouse:2,solarDown:10,startFund:START_FUND,taxPerPct:0.08e6,taxOnset:5};
 const solarMult=(c,r)=>tch(c,r)==='D'?TUNE.solarDown:TUNE.solarHouse;
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const CAT={
@@ -254,6 +299,14 @@ const CAT={
   solar:{name:'Solar roof array', short:'Solar',      w:1,h:1, cost:25e3, pot:30000,build:1,  road:false, range:0, jobsB:3,   jobsO:0.3,life:0.04},
   hydro:{name:'Hydroelectric dam',short:'Hydro',      w:1,h:2, cost:2e6,  pot:4e6,  build:8,  road:true,  range:0, jobsB:60,  jobsO:6,  life:0.024}
 };
+const ADVISORS={
+  econ:   {id:'econ',   title:'Economist',          name:'Penny Wise',   salary:0.02e6, blurb:'Forecasts your fund for the next 12 months and warns you before you run short.'},
+  siting: {id:'siting', title:'Siting engineer',    name:'Rocky Ground', salary:0.025e6, blurb:'Shows how much power a plant would make at a spot BEFORE you build it.'},
+  liaison:{id:'liaison',title:'Community liaison',  name:'Hope Goodwill',salary:0.035e6, blurb:'Calms every group (about 20% less anger), halves the neighbor fund, and shows how many homes a plant would upset.'},
+  wildlife:{id:'wildlife',title:'Wildlife scientist',name:'Dr. Finn Feather',salary:0.02e6, blurb:'Warns you before you build where birds or salmon will suffer, and cuts wildlife anger by 25%.'},
+  builder:{id:'builder',title:'Construction manager',name:'Hardy Hat',  salary:0.04e6, blurb:'Plants finish about 25% sooner and cost 10% less. Roads cost 20% less.'}
+};
+const MAX_ADV=3;
 const GROUPS=[{k:'farm',name:'Farmers'},{k:'wild',name:'Wildlife lovers'},{k:'beach',name:'Beachgoers'},{k:'tax',name:'Taxpayers'}];
 const RIVER_ROWS=[20,21], SPAWN_COLS=[15,16];
 const tch=(c,r)=> (c<0||r<0||c>=C||r>=R)?'x':D.T[r][c];
@@ -262,6 +315,15 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fmtM=v=>{ const s=v<0?'-':''; v=Math.abs(v); return s+'$'+(v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?Math.round(v/1e3)+'k':Math.round(v)); };
 const fmtK=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'k':Math.round(v)+'';
 const fmtKWh=v=>Math.round(v).toLocaleString('en-US');
+const hasAdv=id=>S.advisors.includes(id);
+const salaryTotal=()=>S.advisors.reduce((a,id)=>a+ADVISORS[id].salary,0);
+const roadUnit=()=>ROAD_COST*(hasAdv('builder')?0.8:1);
+const easeCost=()=>EASE*(hasAdv('liaison')?0.5:1);
+const plantCost=type=>CAT[type].cost*((hasAdv('builder')&&type!=='solar')?0.9:1);
+const buildMonths=type=>Math.max(1,Math.ceil(CAT[type].build*(hasAdv('builder')?0.75:1)));
+const angerMult=k=>(hasAdv('liaison')?0.8:1)*((k==='wild'&&hasAdv('wildlife'))?0.75:1);
+function hireAdvisor(id){ if(!ADVISORS[id]||hasAdv(id)) return {ok:false}; if(S.advisors.length>=MAX_ADV) return {ok:false,msg:'You can only keep '+MAX_ADV+' advisors at a time. Let one go first.'}; S.advisors.push(id); return {ok:true}; }
+function fireAdvisor(id){ S.advisors=S.advisors.filter(x=>x!==id); return {ok:true}; }
 const hash=(a,b,c)=>{let h=(a*374761393+b*668265263+c*2147483647)>>>0; h=(h^(h>>>13))*1274126177>>>0; return ((h^(h>>>16))>>>0)/4294967295;};
 
 /* ---------- roads ---------- */
@@ -274,7 +336,7 @@ function freshState(){
   return {mo:0,speed:1,monthProg:0,fund:TUNE.startFund,tax:5,fee:3,rebate:40,
     plants:[],roads:[],nextId:1,sunk:0,jobsBuilt:0,requests:[],exodus:0,
     anger:{farm:0,wild:0,beach:0,tax:0},peak:0,mt:{plover:100,salmon:100,tourism:100,food:100},
-    hints:3,fired:false,firedShown:false,firedWhy:'',paused:false,hist:[],gaz:[],warned:{},clock:0,
+    advisors:[],editions:[],usedStories:[],hints:3,fired:false,firedShown:false,firedWhy:'',paused:false,hist:[],gaz:[],warned:{},clock:0,
     coalHist:[],coalTotal:0,co2Coal:0,last:null,won:false,winMo:0,timeUp:false,noBoard:false,firedCount:0,netV:0,ignored:0};
 }
 let S=freshState();
@@ -390,7 +452,7 @@ function planRoad(tc,tr){
       // path currently runs from the tile next to the road back to the target; make sure it includes target
       const tiles=[]; let node=[c,r]; const seen=new Set(); let p2=prev.get(key(c,r));
       while(p2){ if(!isRoadTile(p2[0],p2[1])) tiles.push(p2); p2=prev.get(key(p2[0],p2[1])); }
-      return tiles.length>40?{ok:false,msg:'That would be a very long road. Pick a spot closer to a street.'}:{ok:true,tiles,cost:tiles.length*ROAD_COST};
+      return tiles.length>40?{ok:false,msg:'That would be a very long road. Pick a spot closer to a street.'}:{ok:true,tiles,cost:tiles.length*roadUnit()};
     }
     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nc=c+dx,nr=r+dy; if(nc<0||nr<0||nc>=C||nr>=R) continue; if(roadBlocked(nc,nr)) continue;
       const ch=tch(nc,nr); let w=isRoadTile(nc,nr)?0:1; if(ch==='f') w+=0.6; if(ch==='P') w+=1.5; if(ch==='b') w+=0.6; const nd=d+w;
@@ -401,22 +463,22 @@ function planRoad(tc,tr){
 function spend(x){ S.fund-=x; }
 function addPlant(type,c,r,opts){
   opts=opts||{}; const v=validate(type,c,r); if(!v.ok) return v; const cat=CAT[type];
-  const sm=type==='solar'?solarMult(c,r):1; const cost=opts.cost!=null?opts.cost:cat.cost*sm;
+  const sm=type==='solar'?solarMult(c,r):1; const cost=opts.cost!=null?opts.cost:plantCost(type)*sm;
   if(!opts.free && S.fund<cost) return {ok:false,msg:'Not enough money: that costs '+fmtM(cost)+' and you have '+fmtM(S.fund)+'.'};
-  const p={id:S.nextId++,type,c,r,tiles:v.tiles,cost,pot:cat.pot*sm,f:siteFactor(type,c,r,v.tiles),ladder:!!opts.ladder,eased:!!opts.eased,left:opts.left!=null?opts.left:cat.build,born:S.mo,info:siteInfo(type,c,r,v.tiles)};
+  const p={id:S.nextId++,type,c,r,tiles:v.tiles,cost,pot:cat.pot*sm,f:siteFactor(type,c,r,v.tiles),ladder:!!opts.ladder,eased:!!opts.eased,left:opts.left!=null?opts.left:buildMonths(type),born:S.mo,info:siteInfo(type,c,r,v.tiles)};
   p.off=offenses(p); S.plants.push(p);
   if(!opts.free){ spend(cost); S.jobsBuilt+=cat.jobsB; S.hist.push({k:'build',id:p.id,cost}); for(const g of GROUPS){ const b=8*p.off.sev[g.k]; if(b>0) S.anger[g.k]=clamp(S.anger[g.k]+b,0,100); } }
   return {ok:true,plant:p};
 }
 function addRoad(tiles,opts){
-  opts=opts||{}; const cost=tiles.length*ROAD_COST; if(!opts.free && S.fund<cost) return {ok:false,msg:'Not enough money: that road costs '+fmtM(cost)+' and you have '+fmtM(S.fund)+'.'};
+  opts=opts||{}; const cost=tiles.length*roadUnit(); if(!opts.free && S.fund<cost) return {ok:false,msg:'Not enough money: that road costs '+fmtM(cost)+' and you have '+fmtM(S.fund)+'.'};
   const rd={id:S.nextId++,tiles:tiles.map(t=>[t[0],t[1]]),cost,left:opts.left!=null?opts.left:ROAD_MONTHS}; rd.off=roadOffenses(rd); S.roads.push(rd);
   if(!opts.free){ spend(cost); S.hist.push({k:'road',id:rd.id,cost}); for(const g of GROUPS){ const b=8*rd.off.sev[g.k]; if(b>0) S.anger[g.k]=clamp(S.anger[g.k]+b,0,100); } }
   return {ok:true,road:rd};
 }
 function removePlant(id,mode){
   const i=S.plants.findIndex(p=>p.id===id); if(i<0) return null; const p=S.plants[i]; S.plants.splice(i,1);
-  const paid=p.cost+(p.ladder?LADDER:0)+(p.eased?EASE:0);
+  const paid=p.cost+(p.ladder?LADDER:0)+(p.easePaid||0);
   if(mode==='demo'){ S.fund+=paid*REFUND; S.sunk+=paid*(1-REFUND); S.hist.push({k:'demo',plant:p,paid}); }
   if(mode==='undo'){ S.fund+=paid; S.jobsBuilt=Math.max(0,S.jobsBuilt-CAT[p.type].jobsB); }
   return p;
@@ -433,10 +495,10 @@ function undoLast(){
   if(h.k==='demo'){ if(S.fund<h.paid*REFUND){ S.hist.push(h); return 'poor'; } S.fund-=h.paid*REFUND; S.sunk=Math.max(0,S.sunk-h.paid*(1-REFUND)); S.plants.push(h.plant); return 'demo'; }
   if(h.k==='rdemo'){ S.fund-=h.road.cost*REFUND; S.sunk=Math.max(0,S.sunk-h.road.cost*(1-REFUND)); S.roads.push(h.road); return 'demo'; }
   if(h.k==='ladder'){ const p=S.plants.find(x=>x.id===h.id); if(p){ p.ladder=false; p.off=offenses(p); S.fund+=LADDER; } return 'ladder'; }
-  if(h.k==='ease'){ const p=S.plants.find(x=>x.id===h.id); if(p){ p.eased=false; S.fund+=EASE; } return 'ease'; }
+  if(h.k==='ease'){ const p=S.plants.find(x=>x.id===h.id); if(p){ p.eased=false; S.fund+=(h.cost||EASE); p.easePaid=0; } return 'ease'; }
   return false;
 }
-function easeNeighbors(id){ const p=S.plants.find(x=>x.id===id); if(!p||p.eased||!CAT[p.type].range) return {ok:false}; if(S.fund<EASE) return {ok:false,msg:'Not enough money for the community fund.'}; p.eased=true; spend(EASE); S.hist.push({k:'ease',id}); return {ok:true}; }
+function easeNeighbors(id){ const p=S.plants.find(x=>x.id===id); if(!p||p.eased||!CAT[p.type].range) return {ok:false}; const c=easeCost(); if(S.fund<c) return {ok:false,msg:'Not enough money for the community fund.'}; p.eased=true; p.easePaid=c; spend(c); S.hist.push({k:'ease',id,cost:c}); return {ok:true}; }
 function addLadder(id){ const p=S.plants.find(x=>x.id===id); if(!p||p.type!=='hydro'||p.ladder) return {ok:false}; if(S.fund<LADDER) return {ok:false,msg:'Not enough money for a fish ladder.'}; p.ladder=true; p.off=offenses(p); spend(LADDER); S.hist.push({k:'ladder',id}); return {ok:true}; }
 /* ---------- production ---------- */
 function isActive(p){ return p.left<=0 && connected(p); }
@@ -514,7 +576,7 @@ function overall(){ return S.anger.farm+S.anger.wild+S.anger.beach+S.anger.tax; 
 function tickAnger(dt){
   const {s:sums}=groupSums();
   for(const g of GROUPS){
-    const k=g.k, a=S.anger[k], target=Math.min(ANGER_CAP,ANGER_K*sums[k]);
+    const k=g.k, a=S.anger[k], target=Math.min(ANGER_CAP,ANGER_K*sums[k]*angerMult(k));
     S.anger[k]= a<target? Math.min(target,a+1.2*dt) : Math.max(target,a-0.35*dt);
   }
   const tg=meterTargets();
@@ -530,9 +592,9 @@ function stepMonth(){
   for(const p of S.plants) if(p.left>0){ p.left--; if(p.left===0) ev.push({k:'done',p}); }
   for(const rd of S.roads) if(rd.left>0){ rd.left--; if(rd.left===0) ev.push({k:'rdone',rd}); }
   const sp=supplyFor(mo); const coal=Math.max(0,sp.dem-sp.sup); const inc=incomeFor(mo); const coalCost=coal*COAL_COST;
-  S.fund+=inc.tax+inc.beach-coalCost; S.coalTotal+=coal; S.co2Coal+=coal*COAL_KG/1000;
+  const sal=salaryTotal(); S.fund+=inc.tax+inc.beach-coalCost-sal; S.coalTotal+=coal; S.co2Coal+=coal*COAL_KG/1000;
   S.coalHist.push({coal,dem:sp.dem,sup:sp.sup}); if(S.coalHist.length>240) S.coalHist.shift();
-  S.last={mo,month:mo%12,dem:sp.dem,sup:sp.sup,by:sp.by,coal,coalCost,tax:inc.tax,beach:inc.beach,evs:sp.evs,net:inc.tax+inc.beach-coalCost};
+  S.last={mo,month:mo%12,dem:sp.dem,sup:sp.sup,by:sp.by,coal,coalCost,salary:sal,tax:inc.tax,beach:inc.beach,evs:sp.evs,net:inc.tax+inc.beach-coalCost-sal};
   // solar requests
   S.requests=S.requests.filter(q=>{ if(mo-q.born>=6){ S.ignored++; ev.push({k:'ignored',q}); return false; } return true; });
   const pReq=0.003+0.025*S.rebate/100;
@@ -543,6 +605,7 @@ function stepMonth(){
   const share=coalShare12(); 
   if(!S.won && S.coalHist.length>=12 && share<=GOAL_SHARE && S.plants.some(p=>p.left<=0)){ S.won=true; S.winMo=S.mo; ev.push({k:'win'}); }
   if(!S.won && !S.noBoard && !S.timeUp && S.mo>=YEARS*12){ S.timeUp=true; ev.push({k:'timeup'}); }
+  if(S.mo%12===0 && !S.won && !S.timeUp) ev.push({k:'newyear'});
   return ev;
 }
 function ym(mo){ return {y:Math.floor(mo/12)+1,m:MONTHS[mo%12]}; }
@@ -552,7 +615,7 @@ function makeCode(){
     p:S.plants.map(p=>[p.type,p.c,p.r,p.left,p.ladder?1:0,p.eased?1:0,Math.round(p.cost)]),
     r:S.roads.map(r=>[r.left,r.tiles.map(t=>t[0]+'.'+t[1]).join(',')]),
     q:S.requests.map(q=>[q.c,q.r,q.born]),a:['farm','wild','beach','tax'].map(k=>Math.round(S.anger[k])),h:S.hints,
-    ex:Math.round(S.exodus*1000),ch:S.coalHist.slice(-12).map(x=>[Math.round(x.coal),Math.round(x.dem)]),sk:Math.round(S.sunk),pk:Math.round(S.peak),w:S.won?S.winMo:0,nb:S.noBoard?1:0,fc:S.firedCount};
+    ex:Math.round(S.exodus*1000),ch:S.coalHist.slice(-12).map(x=>[Math.round(x.coal),Math.round(x.dem)]),sk:Math.round(S.sunk),pk:Math.round(S.peak),w:S.won?S.winMo:0,nb:S.noBoard?1:0,fc:S.firedCount,ad:S.advisors.slice()};
   const body=JSON.stringify(o); let h=0; for(let i=0;i<body.length;i++) h=(h*31+body.charCodeAt(i))>>>0;
   return 'SV2-'+btoa(body).replace(/=+$/,'')+'-'+(h%46656).toString(36).toUpperCase().padStart(3,'0');
 }
@@ -566,10 +629,21 @@ function loadCode(code){
     for(const rd of o.r){ const tiles=rd[1].split(',').filter(Boolean).map(s=>s.split('.').map(Number)); addRoad(tiles,{free:true,left:rd[0]}); }
     for(const p of o.p){ const res=addPlant(p[0],p[1],p[2],{free:true,left:p[3],ladder:!!p[4],eased:!!p[5],cost:p[6]}); if(!res.ok){ S=keep; return {ok:false,msg:'The code doesn\u2019t fit this map.'}; } }
     S.requests=o.q.map(q=>({c:q[0],r:q[1],born:q[2]})); ['farm','wild','beach','tax'].forEach((k,i)=>S.anger[k]=clamp(o.a[i]||0,0,99)); S.hints=clamp(o.h,0,3);
-    S.exodus=(o.ex||0)/1000; S.coalHist=(o.ch||[]).map(x=>({coal:x[0],dem:x[1],sup:x[1]-x[0]})); S.sunk=o.sk||0; S.peak=o.pk||0; S.won=!!o.w; S.winMo=o.w||0; S.noBoard=!!o.nb; S.firedCount=o.fc||0;
+    S.exodus=(o.ex||0)/1000; S.coalHist=(o.ch||[]).map(x=>({coal:x[0],dem:x[1],sup:x[1]-x[0]})); S.sunk=o.sk||0; S.peak=o.pk||0; S.won=!!o.w; S.winMo=o.w||0; S.noBoard=!!o.nb; S.firedCount=o.fc||0; S.advisors=(o.ad||[]).filter(id=>ADVISORS[id]).slice(0,MAX_ADV);
     S.jobsBuilt=S.plants.reduce((x,p)=>x+CAT[p.type].jobsB,0);
     return {ok:true};
   }catch(e){ return {ok:false,msg:'That code couldn\u2019t be read.'}; }
+}
+
+/* ---------- economist forecast ---------- */
+function forecast12(){
+  const lefts=S.plants.map(p=>p.left), rl=S.roads.map(r=>r.left); const keep={exodus:S.exodus}; let fund=S.fund, min=fund, zero=null; const sal=salaryTotal();
+  for(let i=0;i<12;i++){
+    S.plants.forEach((p,k)=>p.left=Math.max(0,lefts[k]-i-1)); S.roads.forEach((r,k)=>r.left=Math.max(0,rl[k]-i-1));
+    const mo=S.mo+i, sp=supplyFor(mo), coal=Math.max(0,sp.dem-sp.sup), inc=incomeFor(mo); fund+=inc.tax+inc.beach-coal*COAL_COST-sal; if(fund<min) min=fund; if(fund<0&&zero===null) zero=i+1;
+  }
+  S.plants.forEach((p,k)=>p.left=lefts[k]); S.roads.forEach((r,k)=>r.left=rl[k]); S.exodus=keep.exodus;
+  return {end:fund,min,zero};
 }
 
 /* ===== rendering: pixel-art top-down town ===== */
@@ -824,7 +898,7 @@ function drawOverlayUI(g,t){
   if(GHOST){ const {type,c,r,ok}=GHOST; const tiles=type==='road'?GHOST.tiles:(type==='hydro'?RIVER_ROWS.map(rr=>[c,rr]):foot(type,c,r));
     for(const [tc,tr] of tiles){ g.fillStyle=ok?'rgba(80,220,120,.45)':'rgba(240,70,60,.50)'; g.fillRect(tc*TILE,tr*TILE,TILE,TILE); }
     const xs=tiles.map(q=>q[0]),ys=tiles.map(q=>q[1]); g.strokeStyle=ok?'#1d8b3d':'#b3261e'; g.lineWidth=2; g.setLineDash([5,3]); g.strokeRect(Math.min(...xs)*TILE+1,Math.min(...ys)*TILE+1,(Math.max(...xs)-Math.min(...xs)+1)*TILE-2,(Math.max(...ys)-Math.min(...ys)+1)*TILE-2); g.setLineDash([]);
-    g.font='bold 11px Verdana'; g.textAlign='left'; const lab=type==='road'?('Road '+fmtM(GHOST.cost)):(CAT[type].short+' '+fmtM(CAT[type].cost)+', '+CAT[type].build+' mo'); const lx=Math.min(...xs)*TILE, ly=Math.min(...ys)*TILE-5; outlined(g,lab,Math.max(2,Math.min(lx,CW-110)),Math.max(12,ly)); }
+    g.font='bold 11px Verdana'; g.textAlign='left'; const lab=type==='road'?('Road '+fmtM(GHOST.cost)):(CAT[type].short+' '+fmtM(plantCost(type))+', '+buildMonths(type)+' mo'); const lx=Math.min(...xs)*TILE, ly=Math.min(...ys)*TILE-5; outlined(g,lab,Math.max(2,Math.min(lx,CW-110)),Math.max(12,ly)); if(GHOST.extra&&GHOST.extra.length){ let yy=Math.min(CH-6-13*(GHOST.extra.length-1),(Math.max(...ys)+1)*TILE+13); for(const line of GHOST.extra){ outlined(g,line,Math.max(2,Math.min(lx,CW-210)),yy); yy+=13; } } }
   if(SELTILE){ g.strokeStyle='#fff'; g.lineWidth=2; g.strokeRect(SELTILE[0]*TILE+1,SELTILE[1]*TILE+1,TILE-2,TILE-2); g.strokeStyle='#000'; g.lineWidth=1; g.strokeRect(SELTILE[0]*TILE+3,SELTILE[1]*TILE+3,TILE-6,TILE-6); }
 }
 /* ---- townspeople speech bubbles ---- */
@@ -941,12 +1015,165 @@ function busy(){ return MODALS>0||introOpen||tutOpen; }
 /* ---- gazette ---- */
 const MOODS={good:['happy','proud','excited'],bad:['worried','grumpy','judgy','sad'],odd:['curious','confused','silly']};
 function pickMood(k){ const a=MOODS[k]||MOODS.odd; return a[Math.floor(Math.random()*a.length)]; }
-function gaz(h,sub,tone){ S.gaz.unshift({h,sub:sub||'',tone:tone||'odd',mood:pickMood(tone||'odd'),t:Date.now()}); if(S.gaz.length>40) S.gaz.pop(); renderGaz(); const tb=document.querySelector('[data-tab=gaz]'); if(!tb.classList.contains('on')) tb.textContent='Gazette \u2022'; }
+function gaz(h,sub,tone){ if(S.gaz.slice(0,4).some(g=>g.h===h)) return; S.gaz.unshift({h,sub:sub||'',tone:tone||'odd',mood:pickMood(tone||'odd'),t:Date.now()}); if(S.gaz.length>40) S.gaz.pop(); renderGaz(); const tb=document.querySelector('[data-tab=gaz]'); if(!tb.classList.contains('on')) tb.textContent='Paper \u2022'; }
+/* ---- newspaper (side panel) + energy chains + exit ticket: shared by both games ---- */
+const MAYOR=(typeof TUNE!=='undefined');
+const CHAIN={geo:'thermal \u2192 kinetic (steam turbine) \u2192 electrical',wind:'kinetic (wind) \u2192 electrical',solar:'radiant (sunlight) \u2192 electrical',hydro:'gravitational potential \u2192 kinetic \u2192 electrical'};
+function npDateline(){ if(MAYOR){ const y=ym(S.mo); return 'Year '+y.y+' \u2022 '+y.m; } return 'Planner\u2019s edition'; }
+function npMast(){ const d=document.createElement('div'); d.innerHTML='<div class="mast">The Solutionville Gazette</div><div class="dateline"><span>Murphy, Editor</span><span>'+npDateline()+'</span><span>Price: one smile</span></div>'; return d; }
 function renderGaz(){
-  const p=$('p-gaz'); p.innerHTML=''; if(!S.gaz.length){ p.innerHTML='<div class="gaz"><h4>Solutionville Gazette</h4><div class="by">Murphy, staff reporter</div><div>No news yet. Build something and see what the town says.</div></div>'; return; }
-  const top=S.gaz[0]; const d=document.createElement('div'); d.className='gaz'; d.innerHTML='<div class="by">SOLUTIONVILLE GAZETTE \u2022 Murphy, staff reporter</div><h4></h4>'; d.querySelector('h4').textContent=top.h; d.appendChild(mPhoto(top.mood,'mph')); if(top.sub){ const s=document.createElement('div'); s.textContent=top.sub; d.appendChild(s);} p.appendChild(d);
-  for(const g of S.gaz.slice(1,12)){ const o=document.createElement('div'); o.className='old'; o.textContent=g.h; p.appendChild(o); }
+  const p=$('p-gaz'); p.innerHTML=''; const paper=document.createElement('div'); paper.className='np'; paper.appendChild(npMast());
+  if(!S.gaz.length){ const e=document.createElement('div'); e.innerHTML='<div class="np-h">Quiet Day in Solutionville</div><div class="np-sub">Nothing to report yet. Build something and see what the town says.</div>'; paper.appendChild(e); p.appendChild(paper); }
+  else {
+    const top=S.gaz[0]; const lead=document.createElement('div'); lead.className='np-lead';
+    const h=document.createElement('div'); h.className='np-h'; h.textContent=top.h; lead.appendChild(h);
+    const ph=mPhoto(top.mood,'np-img'); ph.className='np-photo'; lead.appendChild(ph);
+    if(top.sub){ const s=document.createElement('div'); s.className='np-body'; s.textContent=top.sub; lead.appendChild(s); } paper.appendChild(lead);
+    if(S.gaz.length>1){ const bl=document.createElement('div'); bl.className='np-bul'; bl.innerHTML='<div class="np-sec">BULLETINS</div>'; for(const g of S.gaz.slice(1,11)){ const it=document.createElement('div'); it.className='np-item'; const b=document.createElement('b'); b.textContent=g.h; it.appendChild(b); if(g.sub){ const sp=document.createElement('span'); sp.textContent=' '+g.sub; it.appendChild(sp); } bl.appendChild(it); } paper.appendChild(bl); }
+    p.appendChild(paper);
+  }
+  if(MAYOR){ const ar=document.createElement('div'); ar.className='np-arch'; ar.innerHTML='<div class="np-sec" style="margin-top:8px">YEARLY EDITIONS</div>'; if(!S.editions.length){ const e=document.createElement('div'); e.className='np-item'; e.textContent='The first edition comes out next January.'; ar.appendChild(e); } else { for(const ed of S.editions.slice().reverse()){ const b=btn('Edition #'+ed.n+': '+ed.lead.h,()=>showEdition(ed)); b.style.cssText='display:block;width:100%;text-align:left;margin:3px 0;min-height:34px;font-size:11px'; ar.appendChild(b); } } p.appendChild(ar); }
 }
+/* ---- exit ticket (printable) ---- */
+function ticketData(){
+  const t=totals(); const plants=S.plants.filter(p=>p.left==null||p.left<=0); const pri=['geo','wind','hydro','solar']; let pick=null; for(const ty of pri){ pick=plants.find(p=>p.type===ty); if(pick) break; }
+  const worst=GROUPS.slice().sort((a,b)=>S.anger[b.k]-S.anger[a.k])[0];
+  const under=plants.filter(p=>p.type!=='solar'&&p.f<0.95).sort((a,b)=>a.f-b.f)[0];
+  const coal=MAYOR?Math.round(coalDisp().pct):null; const yv=MAYOR?ym(S.mo):null;
+  const head=MAYOR?('My town: Year '+yv.y+', '+yv.m+' \u2022 coal '+coal+'% of power \u2022 fund '+fmtM(S.fund)+' \u2022 anger '+Math.round(Math.min(100,overall()))+'%'):('My plan: '+fmtKWh(t.kwh)+' kWh \u2022 '+fmtM(t.spent)+' \u2022 '+t.nTypes+' kinds of power \u2022 anger '+Math.round(Math.min(100,overall()))+'%');
+  const qs=[];
+  const nm=pick?(CAT[pick.type].name.toLowerCase()):'power plant';
+  qs.push({q:'My '+nm+(pick?' (#'+pick.id+')':'')+' changes energy from one form to another. It starts as ________ energy and ends as ________ energy. List any forms in between.',key:pick?CHAIN[pick.type]:'Depends on the plant (see the chain on its card).'});
+  if(under) qs.push({q:'My '+CAT[under.type].name.toLowerCase()+' #'+under.id+' could make '+fmtKWh(under.pot)+' kWh a year but really makes '+fmtKWh(prod(under)||under.pot*under.f)+'. Explain what about its location could cause that. Name one piece of evidence from the map layers.',key:under.type==='wind'?'Wind speed at the spot is below the best; wind map / Inspect.':under.type==='geo'?'Geothermal rating at the footprint is below Good; geo map / Inspect.':'Site quality.'});
+  else qs.push({q:'My plants make close to all the power they could. Pick one and explain why you chose its location. Use evidence from a map layer.',key:'Evidence from wind, sun or geothermal layer.'});
+  qs.push({q:MAYOR?('Coal is still '+coal+'% of my town\u2019s power. In a coal plant, trace the energy from the coal to the electricity: name each form of energy, in order.'):'A coal plant burns coal. Trace the energy from the coal to the electricity: name each form of energy, in order.',key:'Chemical potential \u2192 thermal \u2192 kinetic \u2192 electrical.'});
+  qs.push({q:'Power plants never turn 100% of their energy into electricity. Use the law of conservation of energy to explain where the \u201Cextra\u201D energy goes.',key:'It is not destroyed; most becomes thermal energy (heat) released to the surroundings.'});
+  qs.push({q:worst.name+' are the most upset ('+Math.round(S.anger[worst.k])+'%). Describe one choice you made that caused this and one change you could make.',key:'Student reasoning; look for a specific build/rate and a realistic fix.'});
+  return {head,qs};
+}
+function ticketHTML(withKey){
+  const d=ticketData(); let h='<div class="ticket"><h3>Exit Ticket: Energy in Solutionville</h3><div class="th">Name: ________________ &nbsp; Date: __________ &nbsp; Class: ______</div><div class="tm">'+d.head+'</div><ol>';
+  for(const q of d.qs){ h+='<li><div>'+q.q.replace(/</g,'&lt;')+'</div><div class="wl"></div><div class="wl"></div></li>'; }
+  h+='</ol>'; if(withKey){ h+='<div class="tk"><b>Teacher key</b><ol>'+d.qs.map(q=>'<li>'+q.key+'</li>').join('')+'</ol></div>'; } return h+'</div>';
+}
+function openTicket(){
+  const b=openGen('Exit ticket','<p style="margin-top:0">Questions use your own town. Print it, or save the page as a PDF.</p><div id="tkHost"></div><div class="btns" id="tkb"></div>'); b.querySelector('#tkHost').innerHTML=ticketHTML(TEACHER);
+  const tb=b.querySelector('#tkb'); tb.appendChild(btn('Print',()=>{ const z=$('printzone'); z.innerHTML=ticketHTML(false); window.print(); })); tb.appendChild(btn('Close',closeGen));
+}
+
+
+/* ---- advisors (staff tab) ---- */
+function drawAdvisor(cv,id){
+  const g=cv.getContext('2d'); g.imageSmoothingEnabled=false; g.clearRect(0,0,34,34); const R_=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+  const bg={econ:'#cfe8b0',siting:'#ffd9a8',liaison:'#f8c9d9',wildlife:'#c9e6c0',builder:'#ffe58a'}[id]; R_(0,0,34,34,bg);
+  const skin={econ:'#f1c9a0',siting:'#d9a679',liaison:'#e8b894',wildlife:'#f1c9a0',builder:'#c68e63'}[id];
+  R_(10,28,14,6,{econ:'#3a6b3a',siting:'#c9604a',liaison:'#d2678f',wildlife:'#6b7a3a',builder:'#2f78c4'}[id]); R_(9,9,16,18,skin);
+  R_(12,16,3,3,'#222'); R_(19,16,3,3,'#222'); R_(13,22,8,1,'#7a2a1a'); R_(12,21,1,1,'#7a2a1a'); R_(21,21,1,1,'#7a2a1a');
+  if(id==='econ'){ R_(8,6,18,4,'#2e9d4f'); R_(8,6,18,1,'#7ee08a'); R_(26,8,5,2,'#2e9d4f'); R_(14,28,2,5,'#fff'); R_(16,28,2,5,'#111'); }
+  else if(id==='siting'){ R_(8,3,18,8,'#ff8b2b'); R_(8,3,18,2,'#ffc36b'); R_(6,10,22,2,'#ff8b2b'); R_(23,24,6,8,'#fff'); R_(24,26,4,1,'#2f78c4'); R_(24,29,4,1,'#2f78c4'); }
+  else if(id==='liaison'){ R_(8,6,18,5,'#7a4b2b'); R_(8,6,3,14,'#7a4b2b'); R_(23,6,3,14,'#7a4b2b'); R_(13,29,3,3,'#fff'); R_(14,28,1,5,'#fff'); R_(18,29,2,2,'#e8453c'); }
+  else if(id==='wildlife'){ R_(7,5,20,4,'#c9b06a'); R_(11,2,12,5,'#c9b06a'); R_(9,13,7,4,'#222'); R_(18,13,7,4,'#222'); R_(15,14,3,2,'#222'); }
+  else { R_(8,3,18,8,'#ffd83a'); R_(8,3,18,2,'#fff2a0'); R_(6,10,22,2,'#ffd83a'); R_(12,28,10,6,'#2f78c4'); R_(24,22,6,10,'#8a5a2b'); }
+}
+function renderStaff(){
+  const p=$('p-staff'); p.innerHTML='';
+  const hd=document.createElement('div'); hd.className='stat'; hd.style.marginBottom='6px'; hd.innerHTML='<span>Advisors hired</span><b>'+S.advisors.length+' / '+MAX_ADV+'</b>'; p.appendChild(hd);
+  const sl=document.createElement('div'); sl.className='stat'; sl.style.marginBottom='8px'; sl.innerHTML='<span>Salaries per month</span><b>'+fmtM(salaryTotal())+'</b>'; p.appendChild(sl);
+  for(const id of ['econ','siting','liaison','wildlife','builder']){
+    const a=ADVISORS[id], on=hasAdv(id); const d=document.createElement('div'); d.className='staff'+(on?' hired':''); const c=document.createElement('canvas'); c.width=c.height=34; drawAdvisor(c,id); d.appendChild(c);
+    const i=document.createElement('div'); i.className='si'; i.innerHTML='<div class="sn">'+a.name+', '+a.title+'</div><div class="sb">'+a.blurb+'</div><div class="sb"><b>'+fmtM(a.salary)+' a month</b></div>'; d.appendChild(i);
+    const b=btn(on?'Let go':'Hire',()=>{ if(on){ fireAdvisor(id); toast(a.name+' is let go.'); gaz('Mayor lets '+a.name+' go','The '+a.title.toLowerCase()+' cleans out the desk.','odd'); } else { const r=hireAdvisor(id); if(!r.ok){ toast(r.msg||'Not possible.'); return; } toast(a.name+' joins your staff.'); gaz('Mayor hires '+a.title.toLowerCase()+' '+a.name,a.blurb,'good'); } refreshAll(); }); b.style.minHeight='36px'; if(!on&&S.advisors.length>=MAX_ADV) b.style.opacity=.55; d.appendChild(b); p.appendChild(d);
+  }
+  const n=document.createElement('div'); n.style.cssText='font-size:11px;color:#445;margin-top:4px'; n.textContent='Salaries come out of the town fund every month. You can keep '+MAX_ADV+' advisors at a time.'; p.appendChild(n);
+}
+function advisorInfo(type,tiles,c,r){
+  const out=[]; const cat=CAT[type];
+  if(hasAdv('siting')){ const f=siteFactor(type,c,r,tiles); out.push(ADVISORS.siting.name+': '+Math.round(f*100)+'% = '+fmtK(cat.pot*f)+' kWh/yr'); }
+  if(hasAdv('liaison')&&cat.range){ const rg=cat.range; const xs=tiles.map(t=>t[0]),ys=tiles.map(t=>t[1]); let n=0; for(let rr=Math.min(...ys)-rg;rr<=Math.max(...ys)+rg;rr++)for(let cc=Math.min(...xs)-rg;cc<=Math.max(...xs)+rg;cc++){ const ch=tch(cc,rr); if(ch==='h'||ch==='D') n++; } out.push(ADVISORS.liaison.name+': '+n+' home'+(n===1?'':'s')+' would be upset'); }
+  if(hasAdv('wildlife')){ if(type==='hydro'){ const col=tiles[0][0]; if(col>=SPAWN_COLS[0]) out.push(ADVISORS.wildlife.name+': this blocks the salmon!'); } else if(tiles.some(([a,b])=>tch(a,b)==='P')) out.push(ADVISORS.wildlife.name+': that is plover habitat!'); else if(dist1(tiles,['P'])) out.push(ADVISORS.wildlife.name+': too close to the plover nests'); }
+  return out;
+}
+/* ---- yearly edition ---- */
+const STORIES=[
+ {h:"Gull Steals Mayor's Lunch, Appears to Take a Bow",b:"A seagull snatched a sandwich from the mayor's hand outside Town Hall on Tuesday. Witnesses say the bird circled back, landed on the flagpole, and bowed. The mayor has requested the sandwich back. The gull has requested pickles."},
+ {h:"Mr. Divan Declares Spreadsheet 'Basically Art'",b:"Science teacher Mr. Divan spent Thursday admiring a column of numbers he called 'a masterpiece in cells.' Colleagues report he has named the column. It is called Gary. Gary has been invited to the next faculty meeting."},
+ {h:"Murphy Elected Honorary Mayor of Park Bench",b:"The town's favorite dog accepted the position by sitting on it. The bench has not been available for comment. Officials say the new mayor's first act was a long nap."},
+ {h:"Cow Wins Staring Contest With Tractor",b:"Farmers say the cow did not blink for eleven minutes. The tractor, which does not have eyes, is appealing the result."},
+ {h:"Mr. Divan Loses Pen, Finds Seven",b:"'I have a pen situation,' he said, holding seven pens. He then asked to borrow one. Nobody could tell if he was joking, including Mr. Divan."},
+ {h:"Soup: Drink or Food? Council Debates for Three Hours",b:"The council adjourned with no decision. Several members were seen eating soup during the vote, which they say proves nothing."},
+ {h:"Beach Umbrella Escapes, Reaches Next Town",b:"The red umbrella left the Solutionville beach on a stiff breeze and was spotted two towns over, still open and looking calm. It is rumored to have mailed a postcard."},
+ {h:"Local Farmer Grows Tomato Shaped Like Mayor's Head",b:"The mayor has asked that it not be eaten. The farmer says no promises, but will keep it in the shade."},
+ {h:"Frog Sings Opera at Dawn, Neighbors Request Encore",b:"The frog, thought to be a tenor, performed for nineteen minutes beside the river. No one has seen him since, but a small round of applause was heard from the reeds."},
+ {h:"Pigeon Stuck in Town Hall Door Seems Fine With It",b:"The pigeon rode the revolving door through eleven full turns before a clerk gently let it out. It returned the next day for more."},
+ {h:"Two Neighbors Argue Over Fence; Fence Politely Leaves",b:"By morning the fence had moved to the middle of the street, where it blocked traffic and settled the dispute."},
+ {h:"Mr. Divan Spots Cloud Shaped Like Another Cloud",b:"'Remarkable,' he said, pointing at a cloud that looked exactly like a cloud. A small crowd gathered. Opinions are divided."},
+ {h:"Goat Eats Budget Report, Calls It 'Crunchy'",b:"The treasurer says it was only the draft, and he is relieved. The goat has since been seen studying the town charter."},
+ {h:"Mr. Divan Proves Energy Is Conserved by Losing Track of a Donut",b:"The donut did not disappear, he explained. Its chemical energy just went somewhere. Colleagues say it went into powering his lecture, which ran long."},
+ {h:"Scarecrow Named Spokesperson for Farmers, Says Little",b:"Observers describe the scarecrow's press conferences as 'quiet, but very well attended by crows.'"},
+ {h:"Town Clock Chimes Thirteen Times; Nobody Complains",b:"Officials insist the clock is fine. Residents have asked them to look into it slowly."},
+ {h:"Mr. Divan's Whiteboard Marker Dies Mid-Sentence",b:"The marker's last word was 'therefore.' A moment of silence was observed, followed by a long search for another marker."},
+ {h:"Lost Hat Reaches Beach Before Its Owner",b:"The hat arrived at 2:15 pm. Its owner arrived at 2:40 pm, out of breath. The hat looked relaxed."},
+ {h:"Garbage Truck Driver Wins Employee of the Month Again",b:"Asked for his secret, he said he waves at everyone, including cows. The cows have not commented."},
+ {h:"Mr. Divan Offers to Advise the Mayor, Brings Spreadsheet",b:"The offer was politely declined after the spreadsheet was unrolled. Gary was not available for comment.",c:()=>S.advisors.length>0},
+ {h:"Resident Mistakes New Wind Turbine for Giant Pinwheel, Tries to Blow On It",b:"The resident said the turbine 'spun anyway.' Engineers say that is the whole idea.",c:()=>S.plants.some(p=>p.type==='wind'&&p.left<=0)},
+ {h:"Mr. Divan Counts Turbine Blades, Reaches 'Three,' Seems Thrilled",b:"He recounted for accuracy. It was still three. He has asked for a certificate.",c:()=>S.plants.some(p=>p.type==='wind')},
+ {h:"Geothermal Plant Runs Warm; Neighbors Report Warm Feelings",b:"The plant, which draws its heat from deep below town, was called 'surprisingly friendly' by one resident. The hot rock declined to comment.",c:()=>S.plants.some(p=>p.type==='geo'&&p.left<=0)},
+ {h:"Dam Crew Names New Dam 'Damien'",b:"Damien has been described as sturdy, reliable, and not very talkative. The salmon have been invited to introduce themselves.",c:()=>S.plants.some(p=>p.type==='hydro')},
+ {h:"Sunflower Compliments Neighbor's New Solar Panels",b:"'You are really facing the right way,' the sunflower was heard to say. The panels said nothing but looked pleased.",c:()=>S.plants.some(p=>p.type==='solar')},
+ {h:"Coal Plant Plans Retirement Party; Nobody RSVPs",b:"Invitations reportedly read 'bring your own sunshine.' The smokestack plans to attend anyway, in spirit.",c:()=>coalDisp().pct<30},
+ {h:"Smoke Plume Looks Like a Rabbit; Experts Request Fewer Rabbits",b:"A rabbit-shaped cloud floated over the coal plant on Friday. Local meteorologists called it 'a charming sign that we should probably fix this.'",c:()=>coalDisp().pct>60},
+ {h:()=>"Beachgoer Pays $"+Math.round(S.fee)+" to Sit on Sand, Asks If It Is Heated",b:"The sand was not heated. It was, the visitor admitted, very good sand.",c:()=>S.fee>=6},
+ {h:"Citizens Hold 'Pay No Pennies' Bake Sale in Protest",b:"The bake sale raised $4.50 and a lot of opinions. All proceeds were spent on more cupcakes.",c:()=>S.tax>=7},
+ {h:"Family Moves Two Streets Over, Insists It Counts as 'Moving Out'",b:"They say the new place has quieter surroundings and the same neighbors. Moving trucks made the trip several times.",c:()=>S.exodus>0.005},
+ {h:"Resident Requests Solar, Gets Excited, Rearranges Furniture",b:"Nothing is installed yet, but the living room now faces the roof. Installers say that is 'not technically required.'",c:()=>S.requests.length>0},
+ {h:"Town Piggy Bank Rattles Ominously",b:"The treasurer held it up at the meeting and shook it. The sound, officials say, 'spoke for itself.'",c:()=>S.fund<1.5e6},
+ {h:"Plover Chicks Learn to Run Before Learning to Walk",b:"Parents say it is just a phase. The chicks say 'peep.' The beach is quiet, and the babies are fast.",c:()=>S.mt.plover>80},
+ {h:"Salmon Hold Meeting, Agree on Nothing, Swim On",b:"The river council lasted four minutes and was reportedly tense. Everyone agreed on lunch.",c:()=>S.mt.salmon>80},
+ {h:"Mayor Seen Hiding Behind a Very Small Plant",b:"The plant is not helping. Aides say the mayor is 'listening quietly,' which sounds a lot like hiding.",c:()=>overall()>=60}
+];
+function pickStory(){
+  const all=STORIES.map((s,i)=>({s,i})); const ok=all.filter(x=>!S.usedStories.includes(x.i)&&(!x.s.c||x.s.c()));
+  const pool=ok.length?ok:all.filter(x=>!x.s.c); const ctx=pool.filter(x=>x.s.c); const use=(ctx.length&&Math.random()<.6)?ctx:pool;
+  const pick=use[Math.floor(Math.random()*use.length)]; S.usedStories.push(pick.i); return {h:typeof pick.s.h==='function'?pick.s.h():pick.s.h,b:pick.s.b};
+}
+function eventNames(startMo,count){ const out=[]; for(let i=0;i<count;i++){ for(const e of eventsFor(startMo+i)){ const t=e.name+' ('+MONTHS[(startMo+i)%12]+')'; if(!out.includes(t)) out.push(t); } } return out; }
+function makeEdition(){
+  const n=S.editions.length+1, years=S.mo/12; const cd=coalDisp(), pct=Math.round(cd.pct); const tot=Math.round(Math.min(100,overall()));
+  const prev=(S.edFund==null?TUNE.startFund:S.edFund); const delta=S.fund-prev; S.edFund=S.fund;
+  const working=S.plants.filter(p=>p.left<=0&&connected(p)).length, building=S.plants.filter(p=>p.left>0).length, un=unhappyTiles().size, pend=S.requests.length; const tt=totals();
+  let hl,tone; if(overall()>=70){ hl='Public Anger Boils Over; Mayor Under Fire'; tone='bad'; } else if(pct>80){ hl='Coal Still King as Solutionville Waits for Clean Power'; tone='bad'; } else if(pct>50){ hl='Clean Power Gains Ground, but Smoke Still Visible'; tone='odd'; } else if(pct>20){ hl='Turning the Corner: Coal Down to '+pct+'%'; tone='good'; } else { hl='Smoke Clears Over Solutionville: Coal at '+pct+'%'; tone='good'; }
+  const sub='Year '+years+' in review: fund '+fmtM(S.fund)+', anger '+tot+'%, '+working+' plant'+(working===1?'':'s')+' running';
+  const paras=[]; paras.push('After '+years+' year'+(years===1?'':'s')+' under the current mayor, coal supplied '+pct+'% of Solutionville\u2019s power over the last twelve months. The goal is 5% or less for a full year.');
+  paras.push('The town fund stands at '+fmtM(S.fund)+', '+(delta>=0?'up ':'down ')+fmtM(Math.abs(delta))+' from a year ago. '+working+' plant'+(working===1?' is':'s are')+' producing power and '+building+' more '+(building===1?'is':'are')+' under construction.');
+  paras.push(tot>=70?'Town Hall is tense, with total public anger at '+tot+'%. Residents are lining up with complaints.':tot<=20?'Residents are in a good mood, with public anger at just '+tot+'%.':'Public anger sits at '+tot+'%, which officials call \u2018manageable, with caveats.\u2019');
+  if(un>0) paras.push(un+' home'+(un===1?'':'s')+' near the big plants are unhappy; '+(S.exodus>0.01?'about '+Math.round(S.exodus*100)+'% of families have already moved away.':'so far no one has moved out.'));
+  if(pend>0) paras.push(pend+' famil'+(pend===1?'y is':'ies are')+' waiting to hear about rooftop solar.');
+  let ed; if(S.fund<1.5e6) ed={h:'Mind the Till',b:'The town fund is running thin. Taxes and fees bring money in, but anger follows high rates. A smart mayor looks for the sweet spot, and counts what coal is costing every month.'};
+  else if(overall()>=60) ed={h:'Listen to Your Neighbors',b:'Every group is watching where plants and roads go. Anger adds up across groups, so a problem in one place makes every other problem harder to survive.'};
+  else if(pct>50&&working<2) ed={h:'Good Things Take Time',b:'Big plants take months to build and need a road to reach. The mayor who starts early wins later.'};
+  else if(pend>=3) ed={h:'Solar Families Are Waiting',b:'Rooftop requests expire after six months. Unanswered families grumble, and downtown roofs are large.'};
+  else ed={h:'Steady as She Goes',b:'Progress is real and the best moves may still be ahead. Check the forecast below: the weather will test every plan.'};
+  const residents=GROUPS.map(g=>({name:g.name,say:SAY[g.k][tierOf(S.anger[g.k])]}));
+  const numbers=['Coal, last 12 months: '+pct+'%','Town fund: '+fmtM(S.fund),'Power plants running: '+working,'Homes upset: '+un,'Families moved away: '+Math.round(S.exodus*100)+'%','Coal CO\u2082 so far: '+fmtKWh(S.co2Coal)+' t'];
+  return {n,year:years,lead:{h:hl,sub,tone,mood:pickMood(tone)},paras,edit:ed,residents,back:eventNames(S.mo-12,12),ahead:eventNames(S.mo,12),numbers,story:pickStory()};
+}
+function showEdition(ed){
+  const wrap=document.createElement('div'); wrap.className='edition';
+  const top=document.createElement('div'); top.innerHTML='<div class="mast">The Solutionville Gazette</div><div class="dateline"><span>Edition #'+ed.n+'</span><span>January \u2022 Year '+(Math.round(ed.year)+1)+'</span><span>Murphy, Editor \u2022 One smile</span></div>'; wrap.appendChild(top);
+  const hl=document.createElement('div'); hl.className='hl'; hl.textContent=ed.lead.h; wrap.appendChild(hl); const sb=document.createElement('div'); sb.className='sub'; sb.textContent=ed.lead.sub; wrap.appendChild(sb);
+  const cols=document.createElement('div'); cols.className='cols'; wrap.appendChild(cols);
+  const ph=mPhoto(ed.lead.mood,'np-img'); ph.className='photo'; cols.appendChild(ph);
+  ed.paras.forEach((t,i)=>{ const p=document.createElement('p'); if(i===0) p.className='dropcap'; p.textContent=t; cols.appendChild(p); });
+  const box=(title,inner)=>{ const b=document.createElement('div'); b.className='box'; const h=document.createElement('h4'); h.textContent=title; b.appendChild(h); b.appendChild(inner); cols.appendChild(b); };
+  const e1=document.createElement('p'); e1.style.margin=0; e1.textContent=ed.edit.b; box('From the editor: '+ed.edit.h,e1);
+  const rs=document.createElement('div'); ed.residents.forEach(r=>{ const q=document.createElement('div'); q.className='quote'; q.textContent='\u201C'+r.say+'\u201D \u2014 '+r.name; rs.appendChild(q); }); box('What residents are saying',rs);
+  const bk=document.createElement('ul'); (ed.back.length?ed.back:['A calm year']).forEach(t=>{ const li=document.createElement('li'); li.textContent=t; bk.appendChild(li); }); box('Weather: looking back',bk);
+  const ah=document.createElement('ul'); (ed.ahead.length?ed.ahead:['Clear skies']).forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ah.appendChild(li); }); box('Weather: looking ahead',ah);
+  const nm=document.createElement('ul'); ed.numbers.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; nm.appendChild(li); }); box('By the numbers',nm);
+  const fn=document.createElement('div'); fn.className='funny'; fn.innerHTML='<h4>Local color</h4><div class="fh"></div><div class="fb"></div>'; fn.querySelector('.fh').textContent=ed.story.h; fn.querySelector('.fb').textContent=ed.story.b; wrap.appendChild(fn);
+  const b=openGen('Special edition',wrap); const bt=document.createElement('div'); bt.className='btns'; bt.appendChild(btn('Back to the game',closeGen)); b.appendChild(bt);
+}
+
 
 const SAY={
  farm:['Our fields look fine.','Hey, that\u2019s soil you\u2019re building on.','Those crops feed this town!','Get off my farm!'],
@@ -972,7 +1199,7 @@ function renderPlants(){
     if(st==='building'){ bar='<div class="pbar"><i style="width:'+(100*(1-pl.left/total))+'%;background:#2f78c4"></i></div>'; nums=stText(pl)+'<br>Could make <b>'+fmtKWh(pl.pot)+'</b> kWh/yr'+(CAT[pl.type].road&&!connected(pl)?'<br><span class="warn">No road yet, so it can\u2019t send power.</span>':''); }
     else if(st==='noroad'){ bar='<div class="pbar"><i style="width:0"></i></div>'; nums='<span class="warn">Finished, waiting for a road.</span><br>Could make <b>'+fmtKWh(pl.pot)+'</b> kWh/yr'; }
     else { bar='<div class="pbar"><i style="width:'+(pl.f*100)+'%;background:'+(pl.f>=.97?'#2e9d4f':pl.f>=.6?'#e0a21b':'#d23f3a')+'"></i></div>'; nums='Could make <b>'+fmtKWh(pl.pot)+'</b> kWh/yr<br>Making <b>'+fmtKWh(mk)+'</b> kWh/yr'; }
-    i.innerHTML='<div class="nm"><span>'+CAT[pl.type].name+(pl.type==='solar'?(tch(pl.c,pl.r)==='D'?' (downtown)':' (home block)'):'')+' #'+pl.id+'</span><span>'+(st==='working'?Math.round(pl.f*100)+'%':'')+'</span></div>'+bar+'<div class="nums">'+nums+'</div>';
+    i.innerHTML='<div class="nm"><span>'+CAT[pl.type].name+(pl.type==='solar'?(tch(pl.c,pl.r)==='D'?' (downtown)':' (home block)'):'')+' #'+pl.id+'</span><span>'+(st==='working'?Math.round(pl.f*100)+'%':'')+'</span></div>'+bar+'<div class="nums">'+nums+'</div><div class="chain">Energy: <i>'+CHAIN[pl.type]+'</i></div>';
     d.appendChild(i);
     const col=document.createElement('div'); col.style.display='flex'; col.style.flexDirection='column'; col.style.gap='3px';
     const dm=btn('Tear down',()=>doDemolish(pl.id)); dm.style.minHeight='30px'; col.appendChild(dm);
@@ -993,7 +1220,7 @@ function renderMoney(){
     p.innerHTML='<div class="sl"><label>Property tax <b id="lTax"></b></label><input type="range" id="rTax" min="0" max="10" step="0.5"><small>More money. Taxpayers get angry above 5%.</small></div>'+
       '<div class="sl"><label>Beach fee <b id="lFee"></b></label><input type="range" id="rFee" min="0" max="10" step="0.5"><small>Money from visitors. Fees above $4 upset beachgoers and keep people away.</small></div>'+
       '<div class="sl"><label>Solar rebate <b id="lReb"></b></label><input type="range" id="rReb" min="0" max="100" step="10"><small id="sReb"></small></div>'+
-      '<div class="stat"><span>Tax this month</span><b id="mTax"></b></div><div class="stat"><span>Beach fees</span><b id="mBeach"></b></div><div class="stat"><span>Coal fuel</span><b id="mCoalC"></b></div><div class="stat" style="margin-bottom:8px"><span>Net per month</span><b id="mNet"></b></div>'+
+      '<div class="stat"><span>Tax this month</span><b id="mTax"></b></div><div class="stat"><span>Beach fees</span><b id="mBeach"></b></div><div class="stat"><span>Coal fuel</span><b id="mCoalC"></b></div><div class="stat"><span>Advisor salaries</span><b id="mSal"></b></div><div class="stat" style="margin-bottom:8px"><span>Net per month</span><b id="mNet"></b></div><div id="econBox"></div>'+
       '<div class="titlebar" style="margin:6px 0">Solar requests</div><div id="reqList"></div>';
     const bind=(id,key,fmt,lab)=>{ const el=p.querySelector('#'+id); el.addEventListener('input',()=>{ S[key]=+el.value; renderMoney(); updateMeters(); }); };
     bind('rTax','tax'); bind('rFee','fee'); bind('rReb','rebate'); p._built=true;
@@ -1003,7 +1230,8 @@ function renderMoney(){
   p.querySelector('#lTax').textContent=S.tax.toFixed(1)+'%'; p.querySelector('#lFee').textContent='$'+S.fee.toFixed(1); p.querySelector('#lReb').textContent=S.rebate+'%';
   { const hc=Math.round(CAT.solar.cost*TUNE.solarHouse*S.rebate/100), dc=Math.round(CAT.solar.cost*TUNE.solarDown*S.rebate/100); p.querySelector('#sReb').textContent='Block of homes: you pay '+fmtM(hc)+', makes about '+fmtK(CAT.solar.pot*TUNE.solarHouse)+' kWh a year. Downtown roofs: you pay '+fmtM(dc)+', about '+fmtK(CAT.solar.pot*TUNE.solarDown)+' kWh a year. A bigger rebate brings more requests.'; }
   const inc=incomeFor(S.mo), coalC=S.last?S.last.coalCost:(NEED/12*COAL_COST);
-  p.querySelector('#mTax').textContent='+'+fmtM(inc.tax); p.querySelector('#mBeach').textContent='+'+fmtM(inc.beach); p.querySelector('#mCoalC').textContent='\u2212'+fmtM(coalC); const net=inc.tax+inc.beach-coalC; const ne=p.querySelector('#mNet'); ne.textContent=(net>=0?'+':'')+fmtM(net); ne.style.color=net>=0?'#1d7a3a':'#b3261e';
+  p.querySelector('#mTax').textContent='+'+fmtM(inc.tax); p.querySelector('#mBeach').textContent='+'+fmtM(inc.beach); p.querySelector('#mCoalC').textContent='\u2212'+fmtM(coalC); const sal=salaryTotal(); p.querySelector('#mSal').textContent='\u2212'+fmtM(sal); const net=inc.tax+inc.beach-coalC-sal; const ne=p.querySelector('#mNet'); ne.textContent=(net>=0?'+':'')+fmtM(net); ne.style.color=net>=0?'#1d7a3a':'#b3261e';
+  { const eb=p.querySelector('#econBox'); if(hasAdv('econ')){ const f=forecast12(); eb.innerHTML='<div class="plant" style="display:block;font-size:12px"><b>'+ADVISORS.econ.name+' (Economist):</b> In 12 months your fund should be about <b>'+fmtM(f.end)+'</b> (lowest point '+fmtM(f.min)+').'+(f.zero?' <span class="warn">It runs out in '+f.zero+' months!</span>':'')+'</div>'; } else eb.innerHTML='<div style="font-size:11px;color:#445;margin:2px 0 6px">Hire the Economist (Staff tab) for a 12-month forecast.</div>'; }
   const rl=p.querySelector('#reqList'); const sig=S.requests.map(q=>q.c+'.'+q.r+'.'+(S.mo-q.born)).join(',')+'|'+S.rebate;
   if(rl._sig!==sig){ rl._sig=sig; rl.innerHTML=''; if(!S.requests.length){ rl.textContent='No requests right now. Families ask more often when the rebate is bigger.'; rl.style.fontSize='12px'; }
     else{ for(const q of S.requests){ const d=document.createElement('div'); d.className='plant'; const left=6-(S.mo-q.born); const dt=tch(q.c,q.r)==='D'; d.innerHTML='<div class="info"><div class="nm"><span>'+(dt?'Downtown roof':'Block of homes')+' at ('+q.c+','+q.r+')</span></div><div class="nums">Wants solar: about '+fmtK(CAT.solar.pot*solarMult(q.c,q.r))+' kWh/yr \u2022 asks for '+left+' more month'+(left>1?'s':'')+'</div></div>'; d.appendChild(btn('Approve '+fmtM(solarCost(q.c,q.r)),()=>doApprove(q.c,q.r))); rl.appendChild(d); }
@@ -1038,7 +1266,7 @@ function updateMeters(){
   $('mAnger').className='meter bevel '+(a>=70?'bad':a>=45?'warn':'');
   $('hintBtn').textContent='Ask Murphy ('+S.hints+')'; $('hintBtn').disabled=S.hints<=0;
 }
-function refreshAll(){ renderPlants(); renderMoney(); updateMeters(); renderTown(); }
+function refreshAll(){ renderPlants(); renderMoney(); renderStaff(); updateMeters(); renderTown(); }
 function totalWarn(){ const tot=overall(); if(tot>=70&&!S.warned.tot){ S.warned.tot=1; toast('Total anger is high. Another mistake could get you fired.',3600); gaz('Town Hall is losing patience','Residents are lining up with complaints.','bad'); } if(tot<55) S.warned.tot=0; }
 function checkWarnings(){ totalWarn();
   for(const g of GROUPS){ const a=S.anger[g.k]; for(const [thr,key] of [[28,'a'],[45,'b']]){ const w=g.k+key; if(a>=thr && !S.warned[w]){ S.warned[w]=1; const why=causeText(g.k);
@@ -1054,12 +1282,14 @@ function handleEvents(evs){
     if(e.k==='done'){ const p=e.p, st=status(p); const nm=CAT[p.type].name.toLowerCase(); toast(CAT[p.type].name+' finished.',2000);
       gaz(CAT[p.type].name+(st==='noroad'?' is finished but has no road':' is open for business'),st==='noroad'?'It can\u2019t send power until a road reaches it.':'Ribbon cut. Murphy sniffs the ribbon.',st==='noroad'?'bad':'good'); }
     else if(e.k==='rdone'){ toast('Road finished.',1500); }
+    else if(e.k==='newyear'){ setTimeout(()=>{ if(S.won||S.timeUp||S.fired) return; const ed=makeEdition(); S.editions.push(ed); renderGaz(); showEdition(ed); },250); }
     else if(e.k==='ignored'){ gaz('A family gives up waiting for solar','The request expired. People notice.','bad'); }
     else if(e.k==='win'){ S.speed=0; setTimeout(showWin,300); }
     else if(e.k==='timeup'){ S.speed=0; setTimeout(showTimeUp,300); }
   }
   const last=S.last; if(last){ for(const ev of last.evs){ if(!S.warned['ev'+S.mo+ev.id]){ S.warned['ev'+S.mo+ev.id]=1; if(['flood','storm','maint','drought','heat'].includes(ev.id)||(ev.id==='cloud'&&Math.random()<.5)) gaz(ev.name+' hits Solutionville',ev.txt,'bad'); } }
     if(last.coal>0&&last.coal/last.dem>.5&&S.mo%12===5) gaz('Coal smoke hangs over town','Half of this month\u2019s power came from coal.','bad'); }
+  if(hasAdv('econ')&&S.mo%3===0){ const f=forecast12(); if(f.zero&&f.zero<=6&&!S.warned['eco'+S.mo]){ S.warned['eco'+S.mo]=1; toast(ADVISORS.econ.name+': at this rate the fund runs out in '+f.zero+' months.',4200); gaz('Economist sounds the alarm','The fund could run dry in '+f.zero+' months.','bad'); } }
   setFXfromLast();
 }
 function simAdvance(real){
@@ -1093,7 +1323,7 @@ function plantAtTile(tx,ty){ return S.plants.find(p=>p.tiles.some(t=>t[0]===tx&&
 function roadAtTile(tx,ty){ return S.roads.find(r=>r.tiles.some(t=>t[0]===tx&&t[1]===ty)); }
 function setGhost(type,tx,ty){
   if(type==='road'){ const pl=planRoad(tx,ty); GHOST={type:'road',c:tx,r:ty,ok:pl.ok&&S.fund>=pl.cost,tiles:pl.tiles||[[tx,ty]],cost:pl.cost||0,msg:pl.ok?(S.fund>=pl.cost?'':'Not enough money: that road costs '+fmtM(pl.cost)+'.'):pl.msg}; return GHOST; }
-  const [c,r]=anchorFor(type,tx,ty); const v=validate(type,c,r); const cost=CAT[type].cost; GHOST={type,c,r,ok:v.ok&&S.fund>=cost,msg:v.ok?(S.fund>=cost?'':'Not enough money: that costs '+fmtM(cost)+' and you have '+fmtM(S.fund)+'.'):v.msg}; return GHOST;
+  const [c,r]=anchorFor(type,tx,ty); const v=validate(type,c,r); const cost=plantCost(type); GHOST={type,c,r,ok:v.ok&&S.fund>=cost,msg:v.ok?(S.fund>=cost?'':'Not enough money: that costs '+fmtM(cost)+' and you have '+fmtM(S.fund)+'.'):v.msg}; if(v.ok) GHOST.extra=advisorInfo(type,v.tiles,c,r); return GHOST;
 }
 function placeGhost(){
   if(!GHOST) return; if(!GHOST.ok){ toast(GHOST.msg); return; }
@@ -1125,7 +1355,7 @@ $('okBuild').addEventListener('click',()=>{ if(GHOST&&GHOST.ok) placeGhost(); el
 $('noBuild').addEventListener('click',()=>{ GHOST=null; ghostPending=false; $('confirmbar').style.display='none'; });
 document.querySelectorAll('.tool[data-tool]').forEach(b=>b.addEventListener('click',()=>{ const t=b.dataset.tool; if(t==='undo'){ const r=undoLast(); toast(r==='poor'?'Not enough money to undo that.':r?'Undone.':'Nothing to undo.'); refreshAll(); return; } setTool(t); }));
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
-document.querySelectorAll('#tabs .tbtn').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('#tabs .tbtn').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.tab)); if(b.dataset.tab==='gaz'){ b.textContent='Gazette'; renderGaz(); } if(b.dataset.tab==='money') renderMoney(); }));
+document.querySelectorAll('#tabs .tbtn').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('#tabs .tbtn').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.tab)); if(b.dataset.tab==='gaz'){ b.textContent='Paper'; renderGaz(); } if(b.dataset.tab==='staff') renderStaff(); if(b.dataset.tab==='money') renderMoney(); }));
 window.addEventListener('keydown',e=>{ if(e.key==='Escape'){ GHOST=null; ghostPending=false; $('confirmbar').style.display='none'; closeGen(); } });
 
 /* ---- ask murphy ---- */
@@ -1156,7 +1386,7 @@ function winAnim(cc){
     requestAnimationFrame(loop); }; loop();
 }
 function timeText(mo){ const y=Math.floor(mo/12), m=mo%12; return (y?y+' year'+(y>1?'s':''):'')+(y&&m?' ':'')+(m?m+' month'+(m>1?'s':''):''); }
-function settledPeak(){ const gs=groupSums(); let tot=0; for(const g of GROUPS) tot+=Math.min(ANGER_CAP,ANGER_K*gs.s[g.k]); return Math.min(100,Math.max(S.peak,tot)); }
+function settledPeak(){ const gs=groupSums(); let tot=0; for(const g of GROUPS) tot+=Math.min(ANGER_CAP,ANGER_K*gs.s[g.k]*angerMult(g.k)); return Math.min(100,Math.max(S.peak,tot)); }
 function showWin(){
   S.speed=0; const t=totals(); const cd=coalDisp(); const peak=settledPeak(); const b=openGen('Mission accomplished','');
   b.innerHTML='<div class="row"><div style="flex:0 0 330px"><canvas id="coalcv" width="330" height="190" style="width:100%;border:2px solid #222;image-rendering:pixelated"></canvas></div><div style="flex:1 1 260px"><h2>Coal plant retired</h2><p>Coal fell to <b>'+cd.pct.toFixed(1)+'%</b> of the town\u2019s power over the last 12 months. You did it in <b>'+timeText(S.winMo)+'</b>.</p><p>Burned so far: <b>'+fmtKWh(S.co2Coal)+' tonnes</b> of CO\u2082 from coal. Peak anger: <b>'+Math.round(peak)+'%</b>. <small>(Game estimates.)</small></p></div></div><div id="winLB"></div>';
@@ -1246,7 +1476,7 @@ function openPlan(){
   pb.appendChild(btn('Print',()=>{ const z=$('printzone'); z.innerHTML=''; const im=new Image(); im.onload=()=>setTimeout(()=>window.print(),50); im.src=url; z.appendChild(im); }));
   pb.appendChild(btn('Close',closeGen));
 }
-$('planBtn').addEventListener('click',openPlan);
+$('planBtn').addEventListener('click',openPlan); $('ticketBtn').addEventListener('click',openTicket);
 
 /* ---- teacher view ---- */
 if(TEACHER){ $('teachBtn').style.display='inline-block'; $('teachBtn').addEventListener('click',()=>{
@@ -1266,6 +1496,7 @@ const TUT=[
  {sel:['.tool[data-tool=geo]','.tool[data-tool=wind]','.tool[data-tool=hydro]','.tool[data-tool=road]'],title:'Build and connect',html:'Plants take <b>months</b> to build and each needs a <b>road</b>. Pick the Road tool, tap a spot, and it links to the nearest street. You can only build <b>one dam</b>.'},
  {sel:['#mapwrap'],title:'The map',html:'<b>Green</b> square: you can build here. <b>Red</b>: you can\u2019t. Farmers, beachgoers and the plover birds care where you build. Roads count too.'},
  {sel:['#side'],title:'Money and solar',html:'The <b>Money</b> tab sets <b>property tax</b>, the <b>beach fee</b> and the <b>solar rebate</b>. Families ask for rooftop solar: tap a sun bubble on the map or approve it there. <b>Downtown roofs are big</b>, so they make the most.'},
+ {sel:['#tabs'],title:'Staff and the paper',html:'The <b>Staff</b> tab lets you hire up to <b>3 advisors</b> for a monthly salary. Each January the <b>Gazette</b> pops up with the year in review, the weather ahead, and one funny story.'},
  {sel:['#side'],title:'Could make vs. Making',html:'The <b>Plants</b> tab shows what each plant <b>could</b> make and what it <b>really</b> makes. If those don\u2019t match, something about the spot matters. Find out what.'},
  {sel:['#layers'],title:'See the ground',html:'The blue <b>map layer</b> buttons in the lower right are <b>off</b> until you tap them: sun, wind or geothermal. The <b>Inspect</b> tool on the left reads one spot.'},
  {sel:['#tabs'],title:'Who is watching?',html:'The <b>Town</b> tab shows how everyone feels. Houses near big plants get unhappy and some <b>move away</b>, which cuts your taxes. Each group\u2019s anger levels off, but they all <b>add up</b>. If the total hits 100%, you\u2019re fired.'},
